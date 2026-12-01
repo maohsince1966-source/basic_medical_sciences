@@ -6,7 +6,7 @@
   <title>OT基礎医学 3分学習ポータル</title>
   <style>
     :root {
-      /* ベースカラー（清潔感ある白＋スレート） */
+      /* ベースカラー（清潔感ある白〜淡いスレート） */
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -21,7 +21,7 @@
       --primary-light: #eff6ff;
       --primary-border: #bfdbfe;
 
-      /* カテゴリ別アクセントカラー */
+      /* 科目別アクセントカラー */
       --anatomy: #2563eb;
       --anatomy-bg: #eff6ff;
       --anatomy-border: #bfdbfe;
@@ -30,16 +30,16 @@
       --physiology-bg: #ecfdf5;
       --physiology-border: #a7f3d0;
 
-      --kinesiology: #d97706;
-      --kinesiology-bg: #fffbeb;
-      --kinesiology-border: #fde68a;
+      --kinesiology: #ea580c;
+      --kinesiology-bg: #fff7ed;
+      --kinesiology-border: #fed7aa;
 
       /* ゴールド（国試バッジ・お気に入り） */
       --gold: #b45309;
       --gold-bg: #fef3c7;
       --gold-border: #f59e0b;
 
-      /* NEWバッジ（赤系） */
+      /* NEWバッジ（赤） */
       --new-text: #dc2626;
       --new-bg: #fef2f2;
       --new-border: #fca5a5;
@@ -83,16 +83,9 @@
       gap: 12px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
     .brand-title {
       margin: 0;
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 900;
       color: var(--primary);
       letter-spacing: -0.02em;
@@ -100,28 +93,30 @@
     }
 
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.74rem;
+      margin: 3px 0 0;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
     }
 
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: 0.9fr 1.25fr 0.95fr;
+      gap: 6px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 10px 6px;
     }
 
     .stat-item {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
       gap: 2px;
+      padding: 0 4px;
     }
 
     .stat-item:not(:last-child) {
@@ -129,17 +124,18 @@
     }
 
     .stat-label {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
     }
 
     .stat-value {
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .stat-value.highlight-gold {
@@ -151,7 +147,7 @@
     }
 
     /* ==========================================
-       便利ボタン（ランダムおすすめ・ホーム追加）
+       ユーティリティバー
        ========================================== */
     .utility-grid {
       display: grid;
@@ -162,7 +158,7 @@
     .util-btn {
       border-radius: 12px;
       padding: 12px 10px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -196,7 +192,7 @@
     }
 
     /* ==========================================
-       検索バー＆フィルタチップ
+       検索ボックス＆フィルタチップ
        ========================================== */
     .search-wrap {
       position: relative;
@@ -431,27 +427,12 @@
       line-height: 1.5;
     }
 
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag-pill {
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: #475569;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-top: 9px;
+      padding-top: 10px;
       border-top: 1px solid #f1f5f9;
       margin-top: 2px;
     }
@@ -472,8 +453,8 @@
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 9px 16px;
-      font-size: 0.83rem;
+      padding: 10px 16px;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -689,20 +670,18 @@
   <div class="container">
     <!-- ヘッダー＆ミニ統計バー -->
     <header class="hero-header">
-      <div class="brand-row">
-        <div>
-          <h1 class="brand-title">OT基礎医学 3分学習ポータル</h1>
-          <p class="brand-sub">作業療法学科 1・2年次 基礎科目スマホ学習シリーズ</p>
-        </div>
+      <div>
+        <h1 class="brand-title">OT基礎医学 3分学習ポータル</h1>
+        <p class="brand-sub">スキマ時間で国試の基礎を固めるWebアプリ集</p>
       </div>
       <div class="stats-bar" aria-label="学習統計">
         <div class="stat-item">
           <span class="stat-label">収録アプリ</span>
-          <span id="statTotalApps" class="stat-value">全0アプリ</span>
+          <span id="statTotalApps" class="stat-value">全10本</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">国試過去問対応</span>
-          <span id="statKokushiApps" class="stat-value highlight-gold">0本</span>
+          <span id="statKokushiApps" class="stat-value highlight-gold">6本 / 計191問</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">あなたの累計学習</span>
@@ -711,7 +690,7 @@
       </div>
     </header>
 
-    <!-- 便利ボタン2つ -->
+    <!-- ユーティリティバー -->
     <div class="utility-grid">
       <button id="randomPickBtn" class="util-btn primary" type="button">
         <span>🎲 今日の3分おすすめ</span>
@@ -721,14 +700,14 @@
       </button>
     </div>
 
-    <!-- 検索バー -->
+    <!-- キーワード検索ボックス -->
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
       <input
         id="searchInput"
         class="search-input"
         type="search"
-        placeholder="アプリ名・説明・タグで検索（例：デルマトーム、歩行、55筋）"
+        placeholder="アプリ名・説明・科目で検索（例：排尿、ホルモン、55筋）"
         autocomplete="off"
       >
     </div>
@@ -758,7 +737,7 @@
       <div id="recPreview" class="rec-preview"></div>
       <div class="modal-actions">
         <button id="recRerollBtn" class="modal-btn-secondary" type="button">🔄 もう1回引く</button>
-        <button id="recOpenBtn" class="modal-btn-primary" type="button">すぐ開く ▶</button>
+        <button id="recOpenBtn" class="modal-btn-primary" type="button">学習をはじめる ▶</button>
       </div>
     </div>
   </div>
@@ -799,139 +778,154 @@
   <script>
     /**
      * =========================================================================
-     * 収録アプリ一覧（全9本）一元管理配列
+     * 収録アプリ一覧（全10本）一元管理配列
      * -------------------------------------------------------------------------
      * ・各アプリの公開URLを設定するときは url: "https://..." に書き換えてください。
-     * ・国試過去問モードを追加したら hasKokushi: true と kokushiCount を設定します。
+     * ・国試過去問モードを追加したら hasKokushi: true, kokushiCount: 問題数 に変更します。
      * ・新しいアプリを増やす際は、末尾のテンプレートをコピーして追加してください。
      * =========================================================================
      */
     const APPS = [
       {
-        id: "muscle-matching",
-        title: "筋マッチング（主要55筋）",
-        category: "anatomy",
-        icon: "💪",
-        description: "主要55筋の起始・停止・支配神経・作用をスピードマッチングと3つ集めチャレンジで特訓。",
-        tags: ["主要55筋", "支配神経", "起始・停止"],
-        url: "https://maohsince1966-source.github.io/muscle-matching/",
+        id: "excretion-master",
+        title: "排尿・排便マスター",
+        icon: "🚽",
+        category: "生理学",
+        desc: "教室(我慢) vs トイレ(出す・止める)の3神経・括約筋とボード再現＋腎機能",
+        url: "",
         hasKokushi: true,
-        kokushiCount: 63
-      },
-      {
-        id: "neural-pathway-puzzle",
-        title: "神経伝導路パズル",
-        category: "anatomy",
-        icon: "🧠",
-        description: "錐体路・外側脊髄視床路・後索路の順番と交叉位置をパズルで完全定着。脊髄横断面図解付き。",
-        tags: ["6ルート", "交叉チェック", "脊髄横断面"],
-        url: "https://maohsince1966-source.github.io/nerve-matching/",
-        hasKokushi: true,
-        kokushiCount: 19
-      },
-      {
-        id: "cranial-nerves",
-        title: "脳神経12対マスター",
-        category: "anatomy",
-        icon: "👁️",
-        description: "Ⅰ嗅神経〜Ⅻ舌下神経の名称・機能（運動/感覚/副交感）・頭蓋底の通過孔を徹底暗記。",
-        tags: ["Ⅰ〜Ⅻ", "機能分類", "通過孔"],
-        url: "https://maohsince1966-source.github.io/cranial_nerve/",
-        hasKokushi: false
-      },
-      {
-        id: "dermatome-asia28",
-        title: "デルマトーム・ASIA 28 マスター",
-        category: "anatomy",
-        icon: "🧍",
-        description: "ASIA 28感覚キーポイントに完全準拠。SVG人体マップタップ・マッチング・国試ひっかけ仕分けで視覚定着。",
-        tags: ["ASIA 28", "人体マップ", "国試ひっかけ"],
-        url: "https://maohsince1966-source.github.io/dermatome/",
-        hasKokushi: false,
+        kokushiCount: 32,
         isNew: true
       },
       {
         id: "hormone-master",
-        title: "内分泌・ホルモン マスター",
-        category: "physiology",
+        title: "内分泌・ホルモンマスター",
         icon: "🧪",
-        description: "視床下部・下垂体・甲状腺・副腎・膵臓などの分泌器官、標的器官、作用をマッチングで整理。",
-        tags: ["分泌器官", "作用", "フィードバック"],
-        url: "https://maohsince1966-source.github.io/hormone/",
-        hasKokushi: true
+        category: "生理学",
+        desc: "主要22ホルモンの分泌器官・作用・水溶性/脂溶性・3つ集めチャレンジ",
+        url: "",
+        hasKokushi: true,
+        kokushiCount: 30,
+        isNew: false
       },
       {
         id: "autonomic-nerve",
-        title: "自律神経（交感・副交感）マスター",
-        category: "physiology",
+        title: "自律神経マスター",
         icon: "⚖️",
-        description: "交感神経と副交感神経の臓器別作用をテンポの良い2択スピード仕分けで反射的にマスター。",
-        tags: ["2択仕分け", "臓器別作用", "二重支配"],
-        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
-        hasKokushi: true
+        category: "生理学",
+        desc: "交感神経 vs 副交感神経の2択スピード仕分け・3つ集め・比較表",
+        url: "",
+        hasKokushi: true,
+        kokushiCount: 27,
+        isNew: false
       },
       {
-        id: "digestive-enzyme",
-        title: "消化酵素と吸収マスター（全22項目）",
-        category: "physiology",
-        icon: "🍽️",
-        description: "消化酵素・分泌液・分解産物・吸収ルート（門脈/リンパ管）をマッチングと3つ集めで完全網羅。",
-        tags: ["全22項目", "3大栄養素", "吸収経路"],
-        url: "https://maohsince1966-source.github.io/digestive_enzymes/",
-        hasKokushi: false
-      },
-      {
-        id: "muscle-nerve-fiber",
-        title: "筋線維・神経線維 マスター",
-        category: "physiology",
-        icon: "🧬",
-        description: "タイプⅠ/Ⅱa/Ⅱbの2択仕分けと、Aα〜C・Ⅰa〜Ⅳ群の太い速い順パズル（無髄チェック付き）。",
-        tags: ["赤筋/白筋", "太い速い順", "無髄判定"],
-        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
-        hasKokushi: false
+        id: "muscle-matching",
+        title: "筋マッチング（主要55筋）",
+        icon: "💪",
+        category: "解剖学",
+        desc: "主要55筋の支配神経・作用・起始停止をスピードマッチング＆3つ集め",
+        url: "",
+        hasKokushi: true,
+        kokushiCount: 63,
+        isNew: false
       },
       {
         id: "gait-master",
         title: "正常・異常歩行マスター",
-        category: "kinesiology",
         icon: "🚶",
-        description: "歩行周期8相パズル、正常・異常歩行マッチングに加え、SVG棒人間のコマ送り・筋活動マッピング図鑑を収録。",
-        tags: ["8相パズル", "異常歩行", "コマ送り図鑑"],
-        url: "https://maohsince1966-source.github.io/gait/",
+        category: "運動学",
+        desc: "歩行8相パズル・正常/異常歩行マッチング・SVGコマ送り筋活動図鑑",
+        url: "",
         hasKokushi: true,
-        kokushiCount: 20
+        kokushiCount: 20,
+        isNew: false
+      },
+      {
+        id: "neural-pathway-puzzle",
+        title: "神経伝導路パズル",
+        icon: "🧠",
+        category: "解剖学",
+        desc: "主要6ルートの順番＆交叉チェックパズル・部位マッチング・脊髄断面図",
+        url: "",
+        hasKokushi: true,
+        kokushiCount: 19,
+        isNew: false
+      },
+      {
+        id: "dermatome-asia28",
+        title: "デルマトーム・ASIA 28 マスター",
+        icon: "🧍",
+        category: "解剖学",
+        desc: "ASIA 28感覚キーポイントのマッチング・SVG人体マップクイズ・ひっかけ仕分け",
+        url: "",
+        hasKokushi: false,
+        kokushiCount: 0,
+        isNew: false
+      },
+      {
+        id: "muscle-nerve-fiber",
+        title: "筋線維・神経線維マスター",
+        icon: "🧬",
+        category: "生理学",
+        desc: "タイプⅠ/Ⅱbの2択仕分け・神経線維の太い速い順パズル（無髄判定付き）",
+        url: "",
+        hasKokushi: false,
+        kokushiCount: 0,
+        isNew: false
+      },
+      {
+        id: "digestive-enzymes",
+        title: "消化酵素と吸収マスター",
+        icon: "🍽️",
+        category: "生理学",
+        desc: "全22項目の消化酵素・分泌液・分解産物・吸収経路マッチング＆3つ集め",
+        url: "",
+        hasKokushi: false,
+        kokushiCount: 0,
+        isNew: false
+      },
+      {
+        id: "cranial-nerves",
+        title: "脳神経12対マスター",
+        icon: "👁️",
+        category: "解剖学",
+        desc: "第Ⅰ〜Ⅻ脳神経の名称・機能（感覚/運動/副交感）・障害所見を特訓",
+        url: "",
+        hasKokushi: false,
+        kokushiCount: 0,
+        isNew: false
       }
 
       /* =====================================================================
-       * ▼ 新規アプリ追加用コピペテンプレート（直前の } の後ろにカンマを付けて追加）
+       * ▼ 新規アプリ追加用テンプレート（直前の } の後ろにカンマ , を付けて追加）
        * =====================================================================
       ,{
         id: "rom-master",
         title: "ROM（参考可動域）マスター",
-        category: "kinesiology", // 'anatomy' | 'physiology' | 'kinesiology'
         icon: "📐",
-        description: "上肢・下肢・体幹の参考可動域角度、基本軸・移動軸をスピードマッチングで完全攻略。",
-        tags: ["参考可動域", "基本軸・移動軸", "角度暗記"],
+        category: "運動学", // "解剖学" | "生理学" | "運動学"
+        desc: "上肢・下肢・体幹の参考可動域角度、基本軸・移動軸をスピードマッチングで特訓",
         url: "https://your-account.github.io/rom-master/",
         hasKokushi: false,
-        kokushiCount: 0, // hasKokushi: true のとき問題数を指定（任意）
-        isNew: true      // 新着バッジを表示したいとき true（任意）
+        kokushiCount: 0,
+        isNew: true
       }
       */
     ];
 
     // =========================================================================
-    // 定数・状態管理・localStorage（キー名: ot_study_portal_v1）
+    // 定数・状態管理・localStorage（キー: ot_study_portal_v1）
     // =========================================================================
     const STORAGE_KEY = "ot_study_portal_v1";
 
-    const CATEGORY_META = {
-      anatomy: { label: "解剖学", cls: "anatomy" },
-      physiology: { label: "生理学", cls: "physiology" },
-      kinesiology: { label: "運動学", cls: "kinesiology" }
+    const CATEGORY_CLASS = {
+      "解剖学": "anatomy",
+      "生理学": "physiology",
+      "運動学": "kinesiology"
     };
 
-    let activeFilter = "all"; // 'all' | 'anatomy' | 'physiology' | 'kinesiology' | 'favorites' | 'kokushi'
+    let activeFilter = "すべて"; // "すべて" | "解剖学" | "生理学" | "運動学" | "国試あり" | "お気に入り"
     let searchQuery = "";
     let currentRecommendedApp = null;
     let toastTimer = null;
@@ -946,11 +940,13 @@
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (!raw || typeof raw !== "object") return fallback;
+        const counts = (raw.counts && typeof raw.counts === "object") ? raw.counts : {};
+        const computedTotal = Object.values(counts).reduce((sum, n) => sum + (Number(n) || 0), 0);
         return {
           favorites: Array.isArray(raw.favorites) ? raw.favorites : [],
-          counts: (raw.counts && typeof raw.counts === "object") ? raw.counts : {},
+          counts,
           lastStudied: (raw.lastStudied && typeof raw.lastStudied === "object") ? raw.lastStudied : {},
-          totalSessions: typeof raw.totalSessions === "number" ? raw.totalSessions : 0
+          totalSessions: typeof raw.totalSessions === "number" ? Math.max(raw.totalSessions, computedTotal) : computedTotal
         };
       } catch (e) {
         return fallback;
@@ -966,7 +962,7 @@
           totalSessions: data.totalSessions
         }));
       } catch (e) {
-        // プライベートブラウズ等で保存できない場合は無視して動作継続
+        // プライベートブラウズ等で保存不可の場合も動作継続
       }
     }
 
@@ -1041,21 +1037,23 @@
     // =========================================================================
     function renderStats(data) {
       const totalApps = APPS.length;
-      const kokushiApps = APPS.filter(a => a.hasKokushi).length;
-      document.getElementById("statTotalApps").textContent = `全${totalApps}アプリ`;
-      document.getElementById("statKokushiApps").textContent = `${kokushiApps}本`;
+      const kokushiApps = APPS.filter(a => a.hasKokushi);
+      const kokushiTotalQ = kokushiApps.reduce((sum, a) => sum + (Number(a.kokushiCount) || 0), 0);
+
+      document.getElementById("statTotalApps").textContent = `全${totalApps}本`;
+      document.getElementById("statKokushiApps").textContent = `${kokushiApps.length}本 / 計${kokushiTotalQ}問`;
       document.getElementById("statTotalSessions").textContent = `${data.totalSessions}回`;
     }
 
     function renderFilterChips(data) {
       const favSet = new Set(data.favorites);
       const chips = [
-        { key: "all", label: "すべて", count: APPS.length },
-        { key: "anatomy", label: "解剖学", count: APPS.filter(a => a.category === "anatomy").length },
-        { key: "physiology", label: "生理学", count: APPS.filter(a => a.category === "physiology").length },
-        { key: "kinesiology", label: "運動学", count: APPS.filter(a => a.category === "kinesiology").length },
-        { key: "favorites", label: "★ お気に入り", count: APPS.filter(a => favSet.has(a.id)).length },
-        { key: "kokushi", label: "🎓 国試あり", count: APPS.filter(a => a.hasKokushi).length, extraCls: "chip-kokushi" }
+        { key: "すべて", label: "すべて", count: APPS.length },
+        { key: "解剖学", label: "解剖学", count: APPS.filter(a => a.category === "解剖学").length },
+        { key: "生理学", label: "生理学", count: APPS.filter(a => a.category === "生理学").length },
+        { key: "運動学", label: "運動学", count: APPS.filter(a => a.category === "運動学").length },
+        { key: "国試あり", label: "🎓 国試あり", count: APPS.filter(a => a.hasKokushi).length, extraCls: "chip-kokushi" },
+        { key: "お気に入り", label: "★ お気に入り", count: APPS.filter(a => favSet.has(a.id)).length }
       ];
 
       const container = document.getElementById("filterChips");
@@ -1078,17 +1076,16 @@
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = APPS.filter(app => {
-        if (activeFilter === "favorites") {
+        if (activeFilter === "お気に入り") {
           if (!favSet.has(app.id)) return false;
-        } else if (activeFilter === "kokushi") {
+        } else if (activeFilter === "国試あり") {
           if (!app.hasKokushi) return false;
-        } else if (activeFilter !== "all") {
+        } else if (activeFilter !== "すべて") {
           if (app.category !== activeFilter) return false;
         }
 
         if (q) {
-          const catLabel = (CATEGORY_META[app.category] || {}).label || "";
-          const hay = `${app.title} ${app.description} ${catLabel} ${(app.tags || []).join(" ")}`.toLowerCase();
+          const hay = `${app.title} ${app.desc} ${app.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1099,7 +1096,7 @@
 
       if (filtered.length === 0) {
         let msg = "条件に一致するアプリが見つかりませんでした。";
-        if (activeFilter === "favorites") {
+        if (activeFilter === "お気に入り") {
           msg = "お気に入り登録されたアプリがまだありません。<br>カードの「☆ お気に入り」ボタンから登録できます。";
         }
         listEl.innerHTML = `<div class="empty-state">${msg}</div>`;
@@ -1107,7 +1104,7 @@
       }
 
       filtered.forEach(app => {
-        const cat = CATEGORY_META[app.category] || { label: "その他", cls: "anatomy" };
+        const catCls = CATEGORY_CLASS[app.category] || "anatomy";
         const isFav = favSet.has(app.id);
         const count = data.counts[app.id] || 0;
         const lastDate = data.lastStudied[app.id] || "";
@@ -1115,22 +1112,19 @@
 
         const newBadgeHtml = app.isNew ? `<span class="new-badge">NEW</span>` : "";
         const kokushiBadgeHtml = buildKokushiBadgeHtml(app);
-        const tagsHtml = (app.tags || [])
-          .map(tag => `<span class="tag-pill">#${tag}</span>`)
-          .join("");
 
         const historyHtml = count > 0
           ? `<span class="history-text studied">学習 ${count}回${lastDate ? `・最終 ${lastDate}` : ""}</span>`
           : `<span class="history-text">未学習</span>`;
 
         const card = document.createElement("article");
-        card.className = `app-card cat-${cat.cls}`;
+        card.className = `app-card cat-${catCls}`;
         card.id = `card-${app.id}`;
 
         card.innerHTML = `
           <div class="card-top">
             <div class="badge-row">
-              <span class="cat-badge ${cat.cls}">${cat.label}</span>
+              <span class="cat-badge ${catCls}">${app.category}</span>
               ${newBadgeHtml}
               ${kokushiBadgeHtml}
             </div>
@@ -1142,8 +1136,7 @@
             <span class="app-icon">${app.icon}</span>
             <h2 class="app-title">${app.title}</h2>
           </div>
-          <p class="app-desc">${app.description}</p>
-          <div class="tag-row">${tagsHtml}</div>
+          <p class="app-desc">${app.desc}</p>
           <div class="card-footer">
             ${historyHtml}
             <button class="action-btn" type="button" ${isReady ? "" : "disabled"}>
@@ -1178,7 +1171,6 @@
     function pickRandomApp() {
       if (APPS.length === 0) return;
 
-      // 連続で同じアプリが出にくいように抽選
       let pool = APPS;
       if (currentRecommendedApp && APPS.length > 1) {
         pool = APPS.filter(a => a.id !== currentRecommendedApp.id);
@@ -1186,14 +1178,14 @@
       const app = pool[Math.floor(Math.random() * pool.length)];
       currentRecommendedApp = app;
 
-      const cat = CATEGORY_META[app.category] || { label: "その他", cls: "anatomy" };
+      const catCls = CATEGORY_CLASS[app.category] || "anatomy";
       const newHtml = app.isNew ? `<span class="new-badge">NEW</span>` : "";
       const kokushiHtml = buildKokushiBadgeHtml(app);
       const isReady = Boolean((app.url || "").trim());
 
       document.getElementById("recPreview").innerHTML = `
         <div class="badge-row">
-          <span class="cat-badge ${cat.cls}">${cat.label}</span>
+          <span class="cat-badge ${catCls}">${app.category}</span>
           ${newHtml}
           ${kokushiHtml}
         </div>
@@ -1201,14 +1193,13 @@
           <span class="app-icon">${app.icon}</span>
           <strong style="font-size:1.04rem; line-height:1.3;">${app.title}</strong>
         </div>
-        <p style="margin:0; font-size:0.82rem; color:var(--text-sub); line-height:1.5;">${app.description}</p>
+        <p style="margin:0; font-size:0.82rem; color:var(--text-sub); line-height:1.5;">${app.desc}</p>
       `;
 
       const openBtn = document.getElementById("recOpenBtn");
       openBtn.disabled = !isReady;
-      openBtn.textContent = isReady ? "すぐ開く ▶" : "準備中（URL未設定）";
+      openBtn.textContent = isReady ? "学習をはじめる ▶" : "準備中（URL未設定）";
 
-      // 一覧上の該当カードを軽くハイライト
       const targetCard = document.getElementById(`card-${app.id}`);
       if (targetCard) {
         targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
