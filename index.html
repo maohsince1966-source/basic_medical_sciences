@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>OT基礎医学 3分学習ポータル</title>
+  <title>🎓 OT基礎医学 3分学習ポータル</title>
   <style>
     :root {
-      /* ベースカラー（清潔感ある白〜淡いスレート） */
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --text-sub: #334155;
@@ -15,34 +14,21 @@
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
-      /* プライマリ */
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --primary-border: #bfdbfe;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
 
-      /* 科目別アクセントカラー */
-      --anatomy: #2563eb;
-      --anatomy-bg: #eff6ff;
-      --anatomy-border: #bfdbfe;
-
-      --physiology: #059669;
-      --physiology-bg: #ecfdf5;
-      --physiology-border: #a7f3d0;
-
-      --kinesiology: #ea580c;
-      --kinesiology-bg: #fff7ed;
-      --kinesiology-border: #fed7aa;
-
-      /* ゴールド（国試バッジ・お気に入り） */
       --gold: #b45309;
       --gold-bg: #fef3c7;
       --gold-border: #f59e0b;
 
-      /* NEWバッジ（赤） */
-      --new-text: #dc2626;
-      --new-bg: #fef2f2;
-      --new-border: #fca5a5;
+      --new-text: #ffffff;
+      --new-bg: #ef4444;
+
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --danger-border: #fca5a5;
     }
 
     * {
@@ -53,17 +39,17 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
 
     .container {
-      max-width: 600px;
+      max-width: 960px;
       margin: 0 auto;
       min-height: 100vh;
-      padding: 16px 14px 28px;
+      padding: 14px 14px 28px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -73,39 +59,40 @@
        ヘッダー＆ミニ統計バー
        ========================================== */
     .hero-header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.24rem;
+      font-size: 1.32rem;
       font-weight: 900;
-      color: var(--primary);
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
 
     .brand-sub {
-      margin: 3px 0 0;
-      font-size: 0.76rem;
+      margin: 4px 0 0;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
+      opacity: 0.92;
+      line-height: 1.45;
     }
 
     .stats-bar {
       display: grid;
-      grid-template-columns: 0.9fr 1.25fr 0.95fr;
+      grid-template-columns: 0.85fr 1.3fr 0.95fr;
       gap: 6px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 13px;
       padding: 10px 6px;
     }
 
@@ -120,36 +107,71 @@
     }
 
     .stat-item:not(:last-child) {
-      border-right: 1px solid var(--border);
+      border-right: 1px solid rgba(255, 255, 255, 0.26);
     }
 
     .stat-label {
       font-size: 0.66rem;
       font-weight: 700;
-      color: var(--muted);
+      opacity: 0.9;
       white-space: nowrap;
     }
 
     .stat-value {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 900;
-      color: var(--text);
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    .stat-value.highlight-gold {
-      color: var(--gold);
-    }
-
-    .stat-value.highlight-blue {
-      color: var(--primary);
+    .stat-value.gold {
+      color: #fde68a;
     }
 
     /* ==========================================
-       ユーティリティバー
+       ツールバー（検索＋アクションボタン）
        ========================================== */
-    .utility-grid {
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.92rem;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px 12px 38px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
@@ -157,7 +179,7 @@
 
     .util-btn {
       border-radius: 12px;
-      padding: 12px 10px;
+      padding: 11px 10px;
       font-size: 0.83rem;
       font-weight: 800;
       cursor: pointer;
@@ -174,10 +196,10 @@
     }
 
     .util-btn.primary {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       color: #ffffff;
       border: none;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
     }
 
     .util-btn.secondary {
@@ -192,40 +214,8 @@
     }
 
     /* ==========================================
-       検索ボックス＆フィルタチップ
+       フィルタチップ
        ========================================== */
-    .search-wrap {
-      position: relative;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.92rem;
-      pointer-events: none;
-      opacity: 0.7;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 14px 11px 38px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--card);
-      font-size: 0.88rem;
-      font-family: inherit;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
     .filter-chips {
       display: flex;
       gap: 6px;
@@ -282,35 +272,72 @@
       border-color: var(--gold);
     }
 
+    .filter-chip.chip-fav.active {
+      background: #d97706;
+      border-color: #d97706;
+    }
+
     /* ==========================================
-       アプリカード一覧
+       アプリカード一覧（スマホ1列 / PC2列レスポンシブ）
        ========================================== */
-    .app-list {
-      display: flex;
-      flex-direction: column;
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 12px;
       flex: 1;
+      align-content: start;
+    }
+
+    @media (min-width: 720px) {
+      .hero-header {
+        padding: 22px 24px 18px;
+      }
+      .brand-title {
+        font-size: 1.5rem;
+      }
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+      .search-wrap {
+        flex: 1;
+      }
+      .action-row {
+        flex-shrink: 0;
+        width: auto;
+      }
+      .util-btn {
+        padding: 11px 16px;
+      }
+      .filter-chips {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+      .app-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
     }
 
     .app-card {
       background: var(--card);
-      border-radius: 15px;
+      border-radius: 16px;
       border: 1px solid var(--border);
-      border-left-width: 5px;
-      padding: 14px 15px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      border-top: 5px solid var(--accent, var(--primary));
+      padding: 14px 15px 15px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       gap: 9px;
-      transition: transform 0.12s, box-shadow 0.15s;
+      transition: transform 0.14s, box-shadow 0.15s;
     }
 
-    .app-card.cat-anatomy { border-left-color: var(--anatomy); }
-    .app-card.cat-physiology { border-left-color: var(--physiology); }
-    .app-card.cat-kinesiology { border-left-color: var(--kinesiology); }
+    .app-card:hover {
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
 
     .app-card.highlight-pulse {
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 8px 20px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), 0 8px 20px rgba(2, 132, 199, 0.16);
       transform: scale(1.01);
     }
 
@@ -324,44 +351,29 @@
     .badge-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .cat-badge {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 20px;
-    }
-
-    .cat-badge.anatomy {
-      background: var(--anatomy-bg);
-      color: var(--anatomy);
-      border: 1px solid var(--anatomy-border);
-    }
-
-    .cat-badge.physiology {
-      background: var(--physiology-bg);
-      color: var(--physiology);
-      border: 1px solid var(--physiology-border);
-    }
-
-    .cat-badge.kinesiology {
-      background: var(--kinesiology-bg);
-      color: var(--kinesiology);
-      border: 1px solid var(--kinesiology-border);
+      background: #f1f5f9;
+      color: var(--text-sub);
+      border: 1px solid var(--border-strong);
     }
 
     .new-badge {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
       padding: 2px 8px;
       border-radius: 20px;
       background: var(--new-bg);
       color: var(--new-text);
-      border: 1px solid var(--new-border);
       letter-spacing: 0.04em;
+      box-shadow: 0 1px 4px rgba(239, 68, 68, 0.3);
     }
 
     .kokushi-badge {
@@ -379,7 +391,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 4px 10px;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
@@ -397,23 +409,30 @@
     }
 
     .fav-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .card-title-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .app-icon {
-      font-size: 1.45rem;
-      line-height: 1;
+    .app-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.38rem;
       flex-shrink: 0;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
     }
 
     .app-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       color: var(--text);
       margin: 0;
@@ -421,10 +440,26 @@
     }
 
     .app-desc {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--text-sub);
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.52;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag-chip {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
     .card-footer {
@@ -434,11 +469,11 @@
       gap: 10px;
       padding-top: 10px;
       border-top: 1px solid #f1f5f9;
-      margin-top: 2px;
+      margin-top: auto;
     }
 
     .history-text {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
@@ -448,34 +483,29 @@
       color: var(--primary-dark);
     }
 
-    .action-btn {
-      background: var(--primary);
+    .launch-link {
+      background: var(--accent, var(--primary));
       color: #ffffff;
-      border: none;
+      text-decoration: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.84rem;
+      padding: 10px 15px;
+      font-size: 0.83rem;
       font-weight: 800;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background-color 0.15s, transform 0.1s;
+      transition: opacity 0.15s, transform 0.1s;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
 
-    .action-btn:active:not(:disabled) {
+    .launch-link:active {
       transform: scale(0.96);
-      background: var(--primary-dark);
-    }
-
-    .action-btn:disabled {
-      background: #e2e8f0;
-      color: #64748b;
-      cursor: not-allowed;
+      opacity: 0.9;
     }
 
     .empty-state {
+      grid-column: 1 / -1;
       background: var(--card);
       border: 1.5px dashed var(--border-strong);
       border-radius: 14px;
@@ -490,32 +520,52 @@
     /* ==========================================
        フッター
        ========================================== */
-    .portal-note {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      line-height: 1.5;
+    .portal-footer {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
-    .copyright-footer {
+    .portal-note {
+      font-size: 0.73rem;
+      color: var(--muted);
       text-align: center;
-      padding: 12px 12px 8px;
+      margin: 0;
+    }
+
+    .reset-btn {
+      background: var(--card);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .reset-btn:active {
+      background: var(--danger-light);
+    }
+
+    .copyright-text {
       color: #64748b;
       font-size: 12px;
       letter-spacing: 0.03em;
     }
 
     /* ==========================================
-       モーダル（おすすめ提案・ホーム画面追加ガイド）
+       モーダル（ランダム選出・ホーム画面追加・リセット確認）
        ========================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -533,7 +583,7 @@
       max-width: 440px;
       width: 100%;
       padding: 20px 18px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.24);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -581,7 +631,7 @@
     .guide-section h3 {
       margin: 0 0 6px 0;
       font-size: 0.86rem;
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
     .guide-section ol {
@@ -593,13 +643,14 @@
     }
 
     .rec-preview {
-      background: var(--primary-light);
-      border: 2px solid var(--primary-border);
+      background: #f8fafc;
+      border: 2px solid var(--border-strong);
+      border-top: 5px solid var(--primary);
       border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .modal-actions {
@@ -612,18 +663,29 @@
       flex: 1;
       background: var(--primary);
       color: #ffffff;
+      text-decoration: none;
       border: none;
       border-radius: 10px;
       padding: 12px;
       font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .modal-btn-primary:disabled {
-      background: #cbd5e1;
-      color: #64748b;
-      cursor: not-allowed;
+    .modal-btn-danger {
+      flex: 1;
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .modal-btn-secondary {
@@ -671,63 +733,58 @@
     <!-- ヘッダー＆ミニ統計バー -->
     <header class="hero-header">
       <div>
-        <h1 class="brand-title">OT基礎医学 3分学習ポータル</h1>
-        <p class="brand-sub">スキマ時間で国試の基礎を固めるWebアプリ集</p>
+        <h1 class="brand-title">🎓 OT基礎医学 3分学習ポータル</h1>
+        <p class="brand-sub">スキマ時間3分で国試の基礎を固める！解剖・生理・運動学アプリ集</p>
       </div>
       <div class="stats-bar" aria-label="学習統計">
         <div class="stat-item">
           <span class="stat-label">収録アプリ</span>
-          <span id="statTotalApps" class="stat-value">全10本</span>
+          <span id="statTotalApps" class="stat-value">全13本</span>
         </div>
         <div class="stat-item">
-          <span class="stat-label">国試過去問対応</span>
-          <span id="statKokushiApps" class="stat-value highlight-gold">6本 / 計191問</span>
+          <span class="stat-label">国試過去問</span>
+          <span id="statKokushiApps" class="stat-value gold">9本 / 計271問</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">あなたの累計学習</span>
-          <span id="statTotalSessions" class="stat-value highlight-blue">0回</span>
+          <span id="statTotalSessions" class="stat-value">0回</span>
         </div>
       </div>
     </header>
 
-    <!-- ユーティリティバー -->
-    <div class="utility-grid">
-      <button id="randomPickBtn" class="util-btn primary" type="button">
-        <span>🎲 今日の3分おすすめ</span>
-      </button>
-      <button id="openGuideBtn" class="util-btn secondary" type="button">
-        <span>📱 ホーム画面に追加</span>
-      </button>
-    </div>
-
-    <!-- キーワード検索ボックス -->
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="アプリ名・説明・科目で検索（例：排尿、ホルモン、55筋）"
-        autocomplete="off"
-      >
+    <!-- ツールバー -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="キーワード検索（例：心臓、スパイロ、嚥下、排尿、ホルモン…）"
+          autocomplete="off"
+        >
+      </div>
+      <div class="action-row">
+        <button id="randomPickBtn" class="util-btn primary" type="button">🎲 ランダムで1本選ぶ</button>
+        <button id="openGuideBtn" class="util-btn secondary" type="button">📱 ホーム画面に追加</button>
+      </div>
     </div>
 
     <!-- フィルタチップ -->
     <nav id="filterChips" class="filter-chips" aria-label="アプリ絞り込み"></nav>
 
     <!-- アプリカード一覧 -->
-    <main id="appList" class="app-list"></main>
-
-    <!-- 補足案内 -->
-    <div class="portal-note">
-      ※ お気に入り・学習回数・最終学習日はお使いのスマホ／PCのブラウザ内に自動保存されます（ログイン不要）。
-    </div>
+    <main id="appGrid" class="app-grid"></main>
 
     <!-- フッター -->
-    <footer class="copyright-footer">&copy;Created by Shunsuke Usui</footer>
+    <footer class="portal-footer">
+      <p class="portal-note">※ お気に入り・学習回数・最終学習日はお使いのブラウザ内に自動保存されます（ログイン不要）。</p>
+      <button id="openResetModalBtn" class="reset-btn" type="button">🗑️ 学習履歴をリセット</button>
+      <div class="copyright-text">&copy;Created by Shunsuke Usui</div>
+    </footer>
   </div>
 
-  <!-- モーダル①：今日の3分おすすめ（ランダム選出） -->
+  <!-- モーダル①：ランダム選出 -->
   <div id="recommendModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="recModalTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -736,8 +793,8 @@
       </div>
       <div id="recPreview" class="rec-preview"></div>
       <div class="modal-actions">
-        <button id="recRerollBtn" class="modal-btn-secondary" type="button">🔄 もう1回引く</button>
-        <button id="recOpenBtn" class="modal-btn-primary" type="button">学習をはじめる ▶</button>
+        <button id="recRerollBtn" class="modal-btn-secondary" type="button">🔄 もう1回引き直す</button>
+        <a id="recOpenLink" class="modal-btn-primary" href="#" target="_blank" rel="noopener noreferrer">今すぐ挑戦する ▶</a>
       </div>
     </div>
   </div>
@@ -772,160 +829,226 @@
     </div>
   </div>
 
+  <!-- モーダル③：学習履歴リセット確認 -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="resetModalTitle" class="modal-title">🗑️ 学習履歴をリセットしますか？</h2>
+        <button class="modal-close" type="button" data-close-modal="resetModal" aria-label="閉じる">✕</button>
+      </div>
+      <p style="margin:0; font-size:0.83rem; color:var(--text-sub); line-height:1.55;">
+        このポータルに保存されている<strong>「累計学習回数」「各アプリの学習履歴・最終学習日」「お気に入り登録」</strong>がすべて初期状態に戻ります。<br>
+        （※各アプリ本体側のスコアや過去問クリア履歴は消えません）
+      </p>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" type="button" data-close-modal="resetModal">キャンセル</button>
+        <button id="confirmResetBtn" class="modal-btn-danger" type="button">リセットする</button>
+      </div>
+    </div>
+  </div>
+
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     /**
      * =========================================================================
-     * 収録アプリ一覧（全10本）一元管理配列
-     * -------------------------------------------------------------------------
-     * ・各アプリの公開URLを設定するときは url: "https://..." に書き換えてください。
-     * ・国試過去問モードを追加したら hasKokushi: true, kokushiCount: 問題数 に変更します。
-     * ・新しいアプリを増やす際は、末尾のテンプレートをコピーして追加してください。
+     * 収録アプリ一覧（全13本・全URL設定済み）
      * =========================================================================
      */
     const APPS = [
       {
+        id: "heart-master",
+        title: "心臓マスター（解剖×生理）",
+        icon: "❤️",
+        color: "#dc2626",
+        categories: ["anatomy", "physiology"],
+        badgeLabel: "解剖×生理",
+        isNew: true,
+        hasKokushi: true,
+        kokushiCount: 34,
+        desc: "血液循環8コマ＆刺激伝導系×心電図6コマのアニメーション図解付き！弁・冠動脈・心音・循環反射を完全網羅。",
+        tags: ["血液循環", "刺激伝導系", "心電図", "コマ送り図解", "解剖11+生理23"],
+        url: "https://maohsince1966-source.github.io/heart_master/"
+      },
+      {
+        id: "respiratory-master",
+        title: "呼吸器マスター（解剖×生理）",
+        icon: "🫁",
+        color: "#0284c7",
+        categories: ["anatomy", "physiology"],
+        badgeLabel: "解剖×生理",
+        isNew: true,
+        hasKokushi: true,
+        kokushiCount: 34,
+        desc: "スパイログラム穴埋め＆フローボリューム曲線＋機能的診断4象限シミュレーター搭載！気道・換気障害・ガス交換を攻略。",
+        tags: ["スパイログラム", "フローボリューム", "換気障害", "肺気量分画", "解剖15+生理19"],
+        url: "https://maohsince1966-source.github.io/respiratory_master/"
+      },
+      {
+        id: "swallowing-master",
+        title: "摂食・嚥下マスター",
+        icon: "🍽️",
+        color: "#d97706",
+        categories: ["physiology"],
+        badgeLabel: "生理・臨床",
+        isNew: true,
+        hasKokushi: true,
+        kokushiCount: 12,
+        desc: "食塊の動きがわかる5期モデルコマ送りSVG図解付き！随意／反射パズル・関与する脳神経・評価と訓練法を特訓。",
+        tags: ["5期モデル", "コマ送り図解", "嚥下反射", "Shaker法", "脳神経"],
+        url: "https://maohsince1966-source.github.io/swallowing/"
+      },
+      {
         id: "excretion-master",
         title: "排尿・排便マスター",
         icon: "🚽",
-        category: "生理学",
-        desc: "教室(我慢) vs トイレ(出す・止める)の3神経・括約筋とボード再現＋腎機能",
-        url: "https://maohsince1966-source.github.io/urination_defecation/",
+        color: "#0d9488",
+        categories: ["physiology"],
+        badgeLabel: "生理学",
+        isNew: false,
         hasKokushi: true,
         kokushiCount: 32,
-        isNew: true
+        desc: "「教室（我慢）vs トイレ（出す・止める）」の3神経支配をボード再現＆仕分けで完全暗記！腎臓の再吸収も収録。",
+        tags: ["下腹神経", "骨盤神経", "陰部神経", "胃大腸反射", "腎機能"],
+        url: "https://maohsince1966-source.github.io/urination_defecation/"
       },
       {
         id: "hormone-master",
         title: "内分泌・ホルモンマスター",
         icon: "🧪",
-        category: "生理学",
-        desc: "主要22ホルモンの分泌器官・作用・水溶性/脂溶性・3つ集めチャレンジ",
-        url: "https://maohsince1966-source.github.io/hormone/",
+        color: "#7c3aed",
+        categories: ["physiology"],
+        badgeLabel: "生理学",
+        isNew: false,
         hasKokushi: true,
         kokushiCount: 30,
-        isNew: true
+        desc: "主要22ホルモンの分泌器官と作用をスピードマッチング＆3つ集めチャレンジで特訓！水溶性・脂溶性も一目で整理。",
+        tags: ["下垂体", "副腎", "甲状腺", "血糖調節", "3つ集め"],
+        url: "https://maohsince1966-source.github.io/hormone/"
       },
       {
         id: "autonomic-nerve",
         title: "自律神経マスター",
         icon: "⚖️",
-        category: "生理学",
-        desc: "交感神経 vs 副交感神経の2択スピード仕分け・3つ集め・比較表",
-        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
+        color: "#e11d48",
+        categories: ["physiology"],
+        badgeLabel: "生理学",
+        isNew: false,
         hasKokushi: true,
         kokushiCount: 27,
-        isNew: true
-      },
-      {
-        id: "muscle-matching",
-        title: "筋マッチング（主要55筋）",
-        icon: "💪",
-        category: "解剖学",
-        desc: "主要55筋の支配神経・作用・起始停止をスピードマッチング＆3つ集め",
-        url: "https://maohsince1966-source.github.io/muscle-matching/",
-        hasKokushi: true,
-        kokushiCount: 63,
-        isNew: true
-      },
-      {
-        id: "gait-master",
-        title: "正常・異常歩行マスター",
-        icon: "🚶",
-        category: "運動学",
-        desc: "歩行8相パズル・正常/異常歩行マッチング・SVGコマ送り筋活動図鑑",
-        url: "https://maohsince1966-source.github.io/gait/",
-        hasKokushi: true,
-        kokushiCount: 20,
-        isNew: true
-      },
-      {
-        id: "neural-pathway-puzzle",
-        title: "神経伝導路パズル",
-        icon: "🧠",
-        category: "解剖学",
-        desc: "主要6ルートの順番＆交叉チェックパズル・部位マッチング・脊髄断面図",
-        url: "https://maohsince1966-source.github.io/nerve-matching/",
-        hasKokushi: true,
-        kokushiCount: 19,
-        isNew: true
+        desc: "交感神経 vs 副交感神経の臓器作用を2択仕分けで瞬発暗記！単独支配や副交感線維を含む脳神経もカバー。",
+        tags: ["交感神経", "副交感神経", "二重支配", "2択仕分け", "節前線維"],
+        url: "https://maohsince1966-source.github.io/autonomic_nerve/"
       },
       {
         id: "dermatome-asia28",
         title: "デルマトーム・ASIA 28 マスター",
         icon: "🧍",
-        category: "解剖学",
-        desc: "ASIA 28感覚キーポイントのマッチング・SVG人体マップクイズ・ひっかけ仕分け",
-        url: "https://maohsince1966-source.github.io/dermatome/",
+        color: "#2563eb",
+        categories: ["anatomy"],
+        badgeLabel: "解剖学",
+        isNew: false,
         hasKokushi: false,
         kokushiCount: 0,
-        isNew: false
+        desc: "ASIAの28感覚キーポイント完全準拠！前面・後面の人体マップタップクイズと末梢神経ひっかけ仕分けで視覚定着。",
+        tags: ["ASIA 28", "皮膚分節", "人体マップ", "脊髄損傷", "ランドマーク"],
+        url: "https://maohsince1966-source.github.io/dermatome/"
+      },
+      {
+        id: "nerve-pathway",
+        title: "神経伝導路パズル",
+        icon: "🧠",
+        color: "#4f46e5",
+        categories: ["anatomy"],
+        badgeLabel: "解剖学",
+        isNew: false,
+        hasKokushi: true,
+        kokushiCount: 19,
+        desc: "錐体路・後索路・外側脊髄視床路のニューロン中継と交叉部位を順番パズルで完全攻略！",
+        tags: ["錐体路", "後索路", "脊髄視床路", "交叉部位", "順番パズル"],
+        url: "https://maohsince1966-source.github.io/nerve-matching/"
+      },
+      {
+        id: "muscle-matching",
+        title: "筋肉マッチング",
+        icon: "💪",
+        color: "#ea580c",
+        categories: ["anatomy", "kinesiology"],
+        badgeLabel: "解剖・運動",
+        isNew: false,
+        hasKokushi: true,
+        kokushiCount: 63,
+        desc: "上肢・下肢・体幹の筋の起始・停止・作用・支配神経をテンポよくマッチング！国試過去問63問収録の大ボリューム版。",
+        tags: ["起始・停止", "支配神経", "上肢筋", "下肢筋", "国試63問"],
+        url: "https://maohsince1966-source.github.io/muscle-matching/"
+      },
+      {
+        id: "gait-master",
+        title: "歩行マスター",
+        icon: "🚶",
+        color: "#059669",
+        categories: ["kinesiology"],
+        badgeLabel: "運動学",
+        isNew: false,
+        hasKokushi: true,
+        kokushiCount: 20,
+        desc: "ランチョ・ロス・アミーゴ方式の歩行周期・立脚/遊脚相・筋活動・異常歩行をSVGアニメーションとクイズで定着。",
+        tags: ["歩行周期", "筋活動", "異常歩行", "立脚相", "遊脚相"],
+        url: "https://maohsince1966-source.github.io/gait/"
       },
       {
         id: "muscle-nerve-fiber",
         title: "筋線維・神経線維マスター",
-        icon: "🧬",
-        category: "生理学",
-        desc: "タイプⅠ/Ⅱbの2択仕分け・神経線維の太い速い順パズル（無髄判定付き）",
-        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
+        icon: "⚡",
+        color: "#ca8a04",
+        categories: ["physiology"],
+        badgeLabel: "生理学",
+        isNew: false,
         hasKokushi: false,
         kokushiCount: 0,
-        isNew: false
+        desc: "Ⅰ型・Ⅱa・Ⅱb筋線維の特性や、Aα〜C神経線維・Ⅰa〜Ⅳ群の伝導速度と役割をスッキリ整理。",
+        tags: ["遅筋・速筋", "伝導速度", "A線維・C線維", "筋紡錘", "有髄・無髄"],
+        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/"
       },
       {
         id: "digestive-enzymes",
-        title: "消化酵素と吸収マスター",
-        icon: "🍽️",
-        category: "生理学",
-        desc: "全22項目の消化酵素・分泌液・分解産物・吸収経路マッチング＆3つ集め",
-        url: "https://maohsince1966-source.github.io/digestive_enzymes/",
+        title: "消化酵素マスター",
+        icon: "🧬",
+        color: "#16a34a",
+        categories: ["physiology"],
+        badgeLabel: "生理学",
+        isNew: false,
         hasKokushi: false,
         kokushiCount: 0,
-        isNew: false
+        desc: "唾液・胃液・膵液・胆汁・腸液に含まれる消化酵素と分解対象（糖質・脂質・蛋白質）をマッチングで暗記。",
+        tags: ["アミラーゼ", "ペプシン", "トリプシン", "リパーゼ", "胆汁・膵液"],
+        url: "https://maohsince1966-source.github.io/digestive_enzymes/"
       },
       {
-        id: "cranial-nerves",
+        id: "cranial-nerve",
         title: "脳神経12対マスター",
         icon: "👁️",
-        category: "解剖学",
-        desc: "第Ⅰ〜Ⅻ脳神経の名称・機能（感覚/運動/副交感）・障害所見を特訓",
-        url: "https://maohsince1966-source.github.io/cranial_nerve/",
+        color: "#9333ea",
+        categories: ["anatomy"],
+        badgeLabel: "解剖学",
+        isNew: false,
         hasKokushi: false,
         kokushiCount: 0,
-        isNew: false
+        desc: "第Ⅰ〜Ⅻ脳神経の名称・機能区分（運動・感覚・副交感）・通過孔をスピード反復でマスター。",
+        tags: ["Ⅰ〜Ⅻ脳神経", "副交感線維", "通過孔", "語呂合わせ", "機能区分"],
+        url: "https://maohsince1966-source.github.io/cranial_nerve/"
       }
-
-      /* =====================================================================
-       * ▼ 新規アプリ追加用テンプレート（直前の } の後ろにカンマ , を付けて追加）
-       * =====================================================================
-      ,{
-        id: "rom-master",
-        title: "ROM（参考可動域）マスター",
-        icon: "📐",
-        category: "運動学", // "解剖学" | "生理学" | "運動学"
-        desc: "上肢・下肢・体幹の参考可動域角度、基本軸・移動軸をスピードマッチングで特訓",
-        url: "https://your-account.github.io/rom-master/",
-        hasKokushi: false,
-        kokushiCount: 0,
-        isNew: true
-      }
-      */
     ];
 
-    // =========================================================================
-    // 定数・状態管理・localStorage（キー: ot_study_portal_v1）
-    // =========================================================================
+    /**
+     * =========================================================================
+     * 状態管理 & localStorage（キー: ot_study_portal_v1）
+     * =========================================================================
+     */
     const STORAGE_KEY = "ot_study_portal_v1";
 
-    const CATEGORY_CLASS = {
-      "解剖学": "anatomy",
-      "生理学": "physiology",
-      "運動学": "kinesiology"
-    };
-
-    let activeFilter = "すべて"; // "すべて" | "解剖学" | "生理学" | "運動学" | "国試あり" | "お気に入り"
+    let activeFilter = "all"; // "all" | "anatomy" | "physiology" | "kinesiology" | "kokushi" | "favorite"
     let searchQuery = "";
     let currentRecommendedApp = null;
     let toastTimer = null;
@@ -941,12 +1064,12 @@
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (!raw || typeof raw !== "object") return fallback;
         const counts = (raw.counts && typeof raw.counts === "object") ? raw.counts : {};
-        const computedTotal = Object.values(counts).reduce((sum, n) => sum + (Number(n) || 0), 0);
+        const sumCounts = Object.values(counts).reduce((s, n) => s + (Number(n) || 0), 0);
         return {
           favorites: Array.isArray(raw.favorites) ? raw.favorites : [],
           counts,
           lastStudied: (raw.lastStudied && typeof raw.lastStudied === "object") ? raw.lastStudied : {},
-          totalSessions: typeof raw.totalSessions === "number" ? Math.max(raw.totalSessions, computedTotal) : computedTotal
+          totalSessions: typeof raw.totalSessions === "number" ? Math.max(raw.totalSessions, sumCounts) : sumCounts
         };
       } catch (e) {
         return fallback;
@@ -961,9 +1084,7 @@
           lastStudied: data.lastStudied,
           totalSessions: data.totalSessions
         }));
-      } catch (e) {
-        // プライベートブラウズ等で保存不可の場合も動作継続
-      }
+      } catch (e) {}
     }
 
     function toggleFavorite(appId) {
@@ -982,16 +1103,33 @@
     function recordStudy(appId) {
       const data = loadPortalData();
       const now = new Date();
-      const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
       data.counts[appId] = (data.counts[appId] || 0) + 1;
-      data.lastStudied[appId] = dateStr;
+      data.lastStudied[appId] = `${mm}/${dd}`;
       data.totalSessions = (data.totalSessions || 0) + 1;
       savePortalData(data);
+      renderAll();
     }
 
-    // =========================================================================
-    // トースト＆モーダル制御
-    // =========================================================================
+    function resetPortalHistory() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      closeModal("resetModal");
+      renderAll();
+      showToast("学習履歴とお気に入りをリセットしました");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1010,50 +1148,51 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    // =========================================================================
-    // アプリ起動処理
-    // =========================================================================
-    function launchApp(app) {
-      const url = (app.url || "").trim();
-      if (!url) {
-        showToast("準備中（URL未設定）です");
-        return;
-      }
-      recordStudy(app.id);
-      renderAll();
-      window.open(url, "_blank", "noopener,noreferrer");
+    /**
+     * =========================================================================
+     * 絞り込み・描画ロジック
+     * =========================================================================
+     */
+    function getFilteredApps(data) {
+      const favSet = new Set(data.favorites);
+      const q = searchQuery.trim().toLowerCase();
+
+      return APPS.filter(app => {
+        if (activeFilter === "favorite") {
+          if (!favSet.has(app.id)) return false;
+        } else if (activeFilter === "kokushi") {
+          if (!app.hasKokushi) return false;
+        } else if (activeFilter !== "all") {
+          if (!app.categories.includes(activeFilter)) return false;
+        }
+
+        if (q) {
+          const hay = `${app.title} ${app.desc} ${app.badgeLabel} ${app.tags.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
     }
 
-    function buildKokushiBadgeHtml(app) {
-      if (!app.hasKokushi) return "";
-      const label = (typeof app.kokushiCount === "number" && app.kokushiCount > 0)
-        ? `🎓 国試 ${app.kokushiCount}問`
-        : "🎓 国試過去問あり";
-      return `<span class="kokushi-badge">${label}</span>`;
-    }
-
-    // =========================================================================
-    // 画面描画
-    // =========================================================================
     function renderStats(data) {
       const totalApps = APPS.length;
       const kokushiApps = APPS.filter(a => a.hasKokushi);
-      const kokushiTotalQ = kokushiApps.reduce((sum, a) => sum + (Number(a.kokushiCount) || 0), 0);
+      const totalKokushiQ = kokushiApps.reduce((sum, a) => sum + (Number(a.kokushiCount) || 0), 0);
 
       document.getElementById("statTotalApps").textContent = `全${totalApps}本`;
-      document.getElementById("statKokushiApps").textContent = `${kokushiApps.length}本 / 計${kokushiTotalQ}問`;
+      document.getElementById("statKokushiApps").textContent = `${kokushiApps.length}本 / 計${totalKokushiQ}問`;
       document.getElementById("statTotalSessions").textContent = `${data.totalSessions}回`;
     }
 
     function renderFilterChips(data) {
       const favSet = new Set(data.favorites);
       const chips = [
-        { key: "すべて", label: "すべて", count: APPS.length },
-        { key: "解剖学", label: "解剖学", count: APPS.filter(a => a.category === "解剖学").length },
-        { key: "生理学", label: "生理学", count: APPS.filter(a => a.category === "生理学").length },
-        { key: "運動学", label: "運動学", count: APPS.filter(a => a.category === "運動学").length },
-        { key: "国試あり", label: "🎓 国試あり", count: APPS.filter(a => a.hasKokushi).length, extraCls: "chip-kokushi" },
-        { key: "お気に入り", label: "★ お気に入り", count: APPS.filter(a => favSet.has(a.id)).length }
+        { key: "all",         label: "すべて",       count: APPS.length },
+        { key: "anatomy",     label: "🦴 解剖学",    count: APPS.filter(a => a.categories.includes("anatomy")).length },
+        { key: "physiology",  label: "⚡ 生理学",    count: APPS.filter(a => a.categories.includes("physiology")).length },
+        { key: "kinesiology", label: "🏃 運動学",    count: APPS.filter(a => a.categories.includes("kinesiology")).length },
+        { key: "kokushi",     label: "🎓 国試あり",  count: APPS.filter(a => a.hasKokushi).length, extraCls: "chip-kokushi" },
+        { key: "favorite",    label: "★ お気に入り", count: APPS.filter(a => favSet.has(a.id)).length, extraCls: "chip-fav" }
       ];
 
       const container = document.getElementById("filterChips");
@@ -1071,77 +1210,63 @@
       });
     }
 
-    function renderAppList(data) {
+    function renderAppGrid(data) {
       const favSet = new Set(data.favorites);
-      const q = searchQuery.trim().toLowerCase();
-
-      const filtered = APPS.filter(app => {
-        if (activeFilter === "お気に入り") {
-          if (!favSet.has(app.id)) return false;
-        } else if (activeFilter === "国試あり") {
-          if (!app.hasKokushi) return false;
-        } else if (activeFilter !== "すべて") {
-          if (app.category !== activeFilter) return false;
-        }
-
-        if (q) {
-          const hay = `${app.title} ${app.desc} ${app.category}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const listEl = document.getElementById("appList");
-      listEl.innerHTML = "";
+      const filtered = getFilteredApps(data);
+      const gridEl = document.getElementById("appGrid");
+      gridEl.innerHTML = "";
 
       if (filtered.length === 0) {
-        let msg = "条件に一致するアプリが見つかりませんでした。";
-        if (activeFilter === "お気に入り") {
-          msg = "お気に入り登録されたアプリがまだありません。<br>カードの「☆ お気に入り」ボタンから登録できます。";
-        }
-        listEl.innerHTML = `<div class="empty-state">${msg}</div>`;
+        const msg = activeFilter === "favorite"
+          ? "お気に入り登録されたアプリがまだありません。<br>カードの「☆」ボタンから登録できます。"
+          : "条件に一致するアプリが見つかりませんでした。検索ワードやフィルタを変更してみてください。";
+        gridEl.innerHTML = `<div class="empty-state">${msg}</div>`;
         return;
       }
 
       filtered.forEach(app => {
-        const catCls = CATEGORY_CLASS[app.category] || "anatomy";
         const isFav = favSet.has(app.id);
         const count = data.counts[app.id] || 0;
         const lastDate = data.lastStudied[app.id] || "";
-        const isReady = Boolean((app.url || "").trim());
 
-        const newBadgeHtml = app.isNew ? `<span class="new-badge">NEW</span>` : "";
-        const kokushiBadgeHtml = buildKokushiBadgeHtml(app);
+        const newBadge = app.isNew ? `<span class="new-badge">NEW</span>` : "";
+        const kokushiBadge = app.hasKokushi
+          ? `<span class="kokushi-badge">🎓 国試 ${app.kokushiCount}問</span>`
+          : "";
 
         const historyHtml = count > 0
-          ? `<span class="history-text studied">学習 ${count}回${lastDate ? `・最終 ${lastDate}` : ""}</span>`
+          ? `<span class="history-text studied">${count}回学習${lastDate ? `・${lastDate}` : ""}</span>`
           : `<span class="history-text">未学習</span>`;
 
+        const tagsHtml = app.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("");
+
         const card = document.createElement("article");
-        card.className = `app-card cat-${catCls}`;
+        card.className = "app-card";
         card.id = `card-${app.id}`;
+        card.style.setProperty("--accent", app.color);
 
         card.innerHTML = `
           <div class="card-top">
             <div class="badge-row">
-              <span class="cat-badge ${catCls}">${app.category}</span>
-              ${newBadgeHtml}
-              ${kokushiBadgeHtml}
+              <span class="cat-badge">${escapeHtml(app.badgeLabel)}</span>
+              ${newBadge}
+              ${kokushiBadge}
             </div>
             <button class="fav-btn ${isFav ? "active" : ""}" type="button" aria-label="お気に入り切替">
-              ${isFav ? "★ お気に入り" : "☆ お気に入り"}
+              ${isFav ? "★" : "☆"}
             </button>
           </div>
           <div class="card-title-row">
-            <span class="app-icon">${app.icon}</span>
-            <h2 class="app-title">${app.title}</h2>
+            <span class="app-icon-box">${app.icon}</span>
+            <h2 class="app-title">${escapeHtml(app.title)}</h2>
           </div>
-          <p class="app-desc">${app.desc}</p>
+          <p class="app-desc">${escapeHtml(app.desc)}</p>
+          <div class="tag-row">${tagsHtml}</div>
           <div class="card-footer">
             ${historyHtml}
-            <button class="action-btn" type="button" ${isReady ? "" : "disabled"}>
-              ${isReady ? "学習をはじめる ▶" : "準備中（URL未設定）"}
-            </button>
+            <a class="launch-link" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer">
+              学習をはじめる ▶
+            </a>
           </div>
         `;
 
@@ -1150,11 +1275,11 @@
           toggleFavorite(app.id);
         };
 
-        card.querySelector(".action-btn").onclick = () => {
-          launchApp(app);
+        card.querySelector(".launch-link").onclick = () => {
+          recordStudy(app.id);
         };
 
-        listEl.appendChild(card);
+        gridEl.appendChild(card);
       });
     }
 
@@ -1162,43 +1287,49 @@
       const data = loadPortalData();
       renderStats(data);
       renderFilterChips(data);
-      renderAppList(data);
+      renderAppGrid(data);
     }
 
-    // =========================================================================
-    // 「🎲 今日の3分おすすめ」ランダム選出
-    // =========================================================================
+    /**
+     * =========================================================================
+     * 「🎲 ランダムで1本選ぶ」モーダル
+     * =========================================================================
+     */
     function pickRandomApp() {
-      if (APPS.length === 0) return;
+      const data = loadPortalData();
+      let pool = getFilteredApps(data);
+      if (pool.length === 0) pool = [...APPS];
 
-      let pool = APPS;
-      if (currentRecommendedApp && APPS.length > 1) {
-        pool = APPS.filter(a => a.id !== currentRecommendedApp.id);
+      if (currentRecommendedApp && pool.length > 1) {
+        pool = pool.filter(a => a.id !== currentRecommendedApp.id);
       }
+
       const app = pool[Math.floor(Math.random() * pool.length)];
       currentRecommendedApp = app;
 
-      const catCls = CATEGORY_CLASS[app.category] || "anatomy";
       const newHtml = app.isNew ? `<span class="new-badge">NEW</span>` : "";
-      const kokushiHtml = buildKokushiBadgeHtml(app);
-      const isReady = Boolean((app.url || "").trim());
+      const kokushiHtml = app.hasKokushi
+        ? `<span class="kokushi-badge">🎓 国試 ${app.kokushiCount}問</span>`
+        : "";
 
-      document.getElementById("recPreview").innerHTML = `
+      const preview = document.getElementById("recPreview");
+      preview.style.borderTopColor = app.color;
+      preview.innerHTML = `
         <div class="badge-row">
-          <span class="cat-badge ${catCls}">${app.category}</span>
+          <span class="cat-badge">${escapeHtml(app.badgeLabel)}</span>
           ${newHtml}
           ${kokushiHtml}
         </div>
-        <div class="card-title-row" style="margin-top:2px;">
-          <span class="app-icon">${app.icon}</span>
-          <strong style="font-size:1.04rem; line-height:1.3;">${app.title}</strong>
+        <div class="card-title-row">
+          <span class="app-icon-box">${app.icon}</span>
+          <strong style="font-size:1.03rem; line-height:1.3;">${escapeHtml(app.title)}</strong>
         </div>
-        <p style="margin:0; font-size:0.82rem; color:var(--text-sub); line-height:1.5;">${app.desc}</p>
+        <p style="margin:0; font-size:0.81rem; color:var(--text-sub); line-height:1.5;">${escapeHtml(app.desc)}</p>
       `;
 
-      const openBtn = document.getElementById("recOpenBtn");
-      openBtn.disabled = !isReady;
-      openBtn.textContent = isReady ? "学習をはじめる ▶" : "準備中（URL未設定）";
+      const openLink = document.getElementById("recOpenLink");
+      openLink.href = app.url;
+      openLink.style.background = app.color;
 
       const targetCard = document.getElementById(`card-${app.id}`);
       if (targetCard) {
@@ -1210,23 +1341,28 @@
       openModal("recommendModal");
     }
 
-    // =========================================================================
-    // イベントリスナー登録・初期化
-    // =========================================================================
+    /**
+     * =========================================================================
+     * イベントリスナー登録・初期化
+     * =========================================================================
+     */
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderAppList(loadPortalData());
+      renderAppGrid(loadPortalData());
     });
 
     document.getElementById("randomPickBtn").onclick = pickRandomApp;
     document.getElementById("recRerollBtn").onclick = pickRandomApp;
-    document.getElementById("recOpenBtn").onclick = () => {
-      if (!currentRecommendedApp) return;
+    document.getElementById("recOpenLink").onclick = () => {
+      if (currentRecommendedApp) {
+        recordStudy(currentRecommendedApp.id);
+      }
       closeModal("recommendModal");
-      launchApp(currentRecommendedApp);
     };
 
     document.getElementById("openGuideBtn").onclick = () => openModal("guideModal");
+    document.getElementById("openResetModalBtn").onclick = () => openModal("resetModal");
+    document.getElementById("confirmResetBtn").onclick = resetPortalHistory;
 
     document.querySelectorAll("[data-close-modal]").forEach(btn => {
       btn.onclick = () => closeModal(btn.dataset.closeModal);
