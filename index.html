@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>🎓 OT基礎医学 3分学習ポータル（全14本）</title>
+  <title>🎓 OT基礎医学 3分学習ポータル（全16本）</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -14,17 +14,18 @@
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
+      --indigo: #4338ca;
+      --indigo-dark: #312e81;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+
       --teal: #0d9488;
-      --blue: #0284c7;
-      --blue-dark: #0369a1;
-      --blue-light: #e0f2fe;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
 
       --gold: #b45309;
       --gold-bg: #fef3c7;
       --gold-border: #f59e0b;
-
-      --new-bg: #ef4444;
-      --new-text: #ffffff;
 
       --danger: #dc2626;
       --danger-light: #fef2f2;
@@ -46,54 +47,102 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
       min-height: 100vh;
-      padding: 14px 14px 28px;
+      padding: 14px 14px 32px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     /* ==========================================
-       ヘッダー＆3列ミニ統計バー
+       ヘッダー＆3列自動集計ミニ統計バー
        ========================================== */
     .hero-header {
-      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #1d4ed8 100%);
       color: #ffffff;
-      border-radius: 18px;
-      padding: 18px 16px 16px;
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 8px 24px rgba(30, 27, 75, 0.24);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
 
     .brand-sub {
-      margin: 4px 0 0;
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.94;
+      margin: 5px 0 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
       line-height: 1.45;
+    }
+
+    .header-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .header-btn {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, background-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .header-btn:active {
+      transform: scale(0.97);
+    }
+
+    .header-btn.roulette {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+    }
+
+    .header-btn.guide {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .header-btn.guide:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .stats-bar {
       display: grid;
-      grid-template-columns: 0.85fr 1.3fr 0.95fr;
+      grid-template-columns: 0.9fr 1.3fr 0.9fr;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 13px;
-      padding: 10px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 11px 6px;
     }
 
     .stat-item {
@@ -107,18 +156,18 @@
     }
 
     .stat-item:not(:last-child) {
-      border-right: 1px solid rgba(255, 255, 255, 0.28);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .stat-label {
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      opacity: 0.92;
+      color: rgba(255, 255, 255, 0.88);
       white-space: nowrap;
     }
 
     .stat-value {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -130,32 +179,40 @@
     }
 
     /* ==========================================
-       検索バー＆便利アクションバー
+       検索バー＆フィルタチップ
        ========================================== */
-    .toolbar {
+    .controls-section {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .search-wrap {
       position: relative;
-      width: 100%;
+      flex: 1;
+      min-width: 220px;
     }
 
     .search-icon {
       position: absolute;
-      left: 13px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 0.92rem;
       pointer-events: none;
-      opacity: 0.7;
+      opacity: 0.65;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 14px 12px 38px;
+      padding: 12px 14px 12px 40px;
       border-radius: 13px;
       border: 1.5px solid var(--border-strong);
       background: var(--card);
@@ -167,54 +224,21 @@
     }
 
     .search-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
     }
 
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .util-btn {
-      border-radius: 12px;
-      padding: 11px 10px;
-      font-size: 0.82rem;
+    .result-count {
+      font-size: 0.78rem;
       font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s, background-color 0.15s;
+      color: var(--muted);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .util-btn:active {
-      transform: scale(0.97);
-    }
-
-    .util-btn.primary {
-      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
-    }
-
-    .util-btn.secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1.5px solid var(--border-strong);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    /* ==========================================
-       フィルタチップ
-       ========================================== */
     .filter-chips {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
@@ -227,12 +251,12 @@
 
     .filter-chip {
       background: var(--card);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       border-radius: 20px;
-      padding: 7px 12px;
-      font-size: 0.76rem;
+      padding: 7px 13px;
+      font-size: 0.77rem;
       font-weight: 800;
-      color: var(--muted);
+      color: var(--text-sub);
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
@@ -253,13 +277,13 @@
     }
 
     .filter-chip.active {
-      background: var(--blue);
-      border-color: var(--blue);
+      background: var(--indigo);
+      border-color: var(--indigo);
       color: #ffffff;
     }
 
     .filter-chip.active .chip-count {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.24);
       color: #ffffff;
     }
 
@@ -274,44 +298,45 @@
     }
 
     /* ==========================================
-       アプリカード一覧（スマホ1列 / PC2列）
+       アプリカード一覧（スマホ1列 / タブレット2列 / PC3列）
        ========================================== */
     .app-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 14px;
       flex: 1;
       align-content: start;
     }
 
-    @media (min-width: 720px) {
-      .hero-header {
-        padding: 22px 24px 18px;
-      }
-      .brand-title {
-        font-size: 1.5rem;
-      }
-      .toolbar {
+    @media (min-width: 640px) {
+      .hero-top {
         flex-direction: row;
+        justify-content: space-between;
         align-items: center;
       }
-      .search-wrap {
-        flex: 1;
-      }
-      .action-row {
+      .header-actions {
+        display: flex;
         flex-shrink: 0;
-        width: auto;
       }
-      .util-btn {
-        padding: 11px 16px;
+      .app-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .filter-chips {
         flex-wrap: wrap;
         overflow-x: visible;
       }
+    }
+
+    @media (min-width: 980px) {
+      .hero-header {
+        padding: 24px 26px 20px;
+      }
+      .brand-title {
+        font-size: 1.55rem;
+      }
       .app-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
       }
     }
 
@@ -319,29 +344,30 @@
       background: var(--card);
       border-radius: 16px;
       border: 1px solid var(--border);
-      border-top: 5px solid var(--accent, var(--blue));
-      padding: 14px 15px 15px;
+      border-top: 5px solid var(--accent, var(--indigo));
+      padding: 15px 16px 16px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      transition: transform 0.14s, box-shadow 0.15s;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .app-card:hover {
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
     }
 
     .app-card.highlight-pulse {
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), 0 8px 20px rgba(2, 132, 199, 0.18);
-      transform: scale(1.01);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.35), 0 10px 24px rgba(67, 56, 202, 0.18);
+      transform: translateY(-3px);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
     }
 
     .badge-row {
@@ -351,8 +377,19 @@
       flex-wrap: wrap;
     }
 
+    .new-badge {
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 5px rgba(239, 68, 68, 0.3);
+    }
+
     .cat-badge {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 20px;
@@ -361,19 +398,18 @@
       border: 1px solid var(--border-strong);
     }
 
-    .new-badge {
-      font-size: 0.65rem;
-      font-weight: 900;
+    .diagram-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 20px;
-      background: var(--new-bg);
-      color: var(--new-text);
-      letter-spacing: 0.04em;
-      box-shadow: 0 1px 4px rgba(239, 68, 68, 0.3);
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
     }
 
     .kokushi-badge {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 20px;
@@ -382,24 +418,14 @@
       border: 1px solid var(--gold-border);
     }
 
-    .diagram-badge {
-      font-size: 0.67rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 20px;
-      background: #f0fdfa;
-      color: #0f766e;
-      border: 1px solid #99f6e4;
-    }
-
     .study-count-badge {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 900;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 20px;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
       white-space: nowrap;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
@@ -408,41 +434,22 @@
     .study-count-badge.unstudied {
       background: #f8fafc;
       color: #94a3b8;
-      border-color: #e2e8f0;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .app-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-      background: var(--accent-soft, #f8fafc);
-      border: 1.5px solid var(--accent-border, var(--border));
+      border-color: var(--border);
     }
 
     .app-title {
-      font-size: 1.01rem;
+      font-size: 1.04rem;
       font-weight: 900;
       color: var(--text);
       margin: 0;
-      line-height: 1.3;
+      line-height: 1.32;
     }
 
     .app-desc {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-sub);
       margin: 0;
-      line-height: 1.52;
+      line-height: 1.55;
     }
 
     .tag-row {
@@ -465,33 +472,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding-top: 10px;
       border-top: 1px solid #f1f5f9;
       margin-top: auto;
     }
 
     .last-studied-text {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
     .launch-link {
-      background: var(--accent, var(--blue));
+      background: var(--accent, var(--indigo));
       color: #ffffff;
       text-decoration: none;
       border-radius: 10px;
-      padding: 10px 15px;
-      font-size: 0.82rem;
+      padding: 9px 14px;
+      font-size: 0.8rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: opacity 0.15s, transform 0.1s;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
 
     .launch-link:active {
@@ -505,7 +512,7 @@
       background: var(--card);
       border: 1.5px dashed var(--border-strong);
       border-radius: 16px;
-      padding: 34px 16px;
+      padding: 36px 16px;
       text-align: center;
       color: var(--muted);
       font-size: 0.86rem;
@@ -517,7 +524,7 @@
     }
 
     .reset-filter-btn {
-      background: var(--blue);
+      background: var(--indigo);
       color: #ffffff;
       border: none;
       border-radius: 10px;
@@ -528,16 +535,32 @@
     }
 
     /* ==========================================
-       フッター
+       フッター＆履歴リセット
        ========================================== */
     .portal-footer {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .reset-history-btn {
+      background: var(--card);
+      color: var(--danger);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .reset-history-btn:hover {
+      background: var(--danger-light);
     }
 
     .portal-note {
@@ -547,21 +570,6 @@
       margin: 0;
     }
 
-    .reset-btn {
-      background: var(--card);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .reset-btn:active {
-      background: var(--danger-light);
-    }
-
     .copyright-text {
       color: #64748b;
       font-size: 12px;
@@ -569,12 +577,12 @@
     }
 
     /* ==========================================
-       モーダル（ルーレット選出・ホーム画面追加・リセット確認）
+       モーダル（ルーレット・ホーム画面追加・リセット確認）
        ========================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
@@ -592,10 +600,10 @@
       max-width: 440px;
       width: 100%;
       padding: 20px 18px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -632,15 +640,15 @@
     .rec-preview {
       background: #f8fafc;
       border: 2px solid var(--border-strong);
-      border-top: 5px solid var(--blue);
+      border-top: 5px solid var(--indigo);
       border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-height: 128px;
+      min-height: 136px;
       justify-content: center;
-      transition: transform 0.12s;
+      transition: transform 0.1s ease, opacity 0.1s ease;
     }
 
     .rec-preview.spinning {
@@ -659,7 +667,7 @@
     .guide-section h3 {
       margin: 0 0 6px 0;
       font-size: 0.86rem;
-      color: var(--blue-dark);
+      color: var(--indigo-dark);
     }
 
     .guide-section ol {
@@ -678,13 +686,13 @@
 
     .modal-btn-primary {
       flex: 1;
-      background: var(--blue);
+      background: var(--indigo);
       color: #ffffff;
       text-decoration: none;
       border: none;
       border-radius: 10px;
       padding: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -705,7 +713,7 @@
       border: none;
       border-radius: 10px;
       padding: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -716,7 +724,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 12px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -752,54 +760,58 @@
   <div class="container">
     <!-- ヘッダー＆3列自動集計ミニ統計バー -->
     <header class="hero-header">
-      <div>
-        <h1 class="brand-title">🎓 OT基礎医学 3分学習ポータル</h1>
-        <p class="brand-sub">スキマ時間3分で国試の基礎を固める！作業療法学科 解剖・生理・運動学アプリ集</p>
+      <div class="hero-top">
+        <div>
+          <h1 class="brand-title">🎓 OT基礎医学 3分学習ポータル</h1>
+          <p class="brand-sub">スキマ時間3分で国試の基礎を定着！図解＆過去問つき学習アプリ集</p>
+        </div>
+        <div class="header-actions">
+          <button id="randomPickBtn" class="header-btn roulette" type="button">🎲 ランダムで1本選ぶ</button>
+          <button id="openGuideBtn" class="header-btn guide" type="button">📱 ホーム画面に追加</button>
+        </div>
       </div>
+
       <div class="stats-bar" aria-label="学習統計">
         <div class="stat-item">
-          <span class="stat-label">収録アプリ</span>
-          <span id="statTotalApps" class="stat-value">全14本</span>
+          <span class="stat-label">公開アプリ数</span>
+          <span id="statTotalApps" class="stat-value">全16本</span>
         </div>
         <div class="stat-item">
-          <span class="stat-label">国試過去問付き</span>
-          <span id="statKokushiApps" class="stat-value gold">10本 / 計323問</span>
+          <span class="stat-label">国試過去問つき</span>
+          <span id="statKokushiApps" class="stat-value gold">0本 / 計0問</span>
         </div>
         <div class="stat-item">
-          <span class="stat-label">あなたの累計学習</span>
+          <span class="stat-label">累計学習回数</span>
           <span id="statTotalSessions" class="stat-value">0回</span>
         </div>
       </div>
     </header>
 
-    <!-- 検索バー＆便利アクションバー -->
-    <div class="toolbar">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="キーワード検索（例：関節、膝、嚥下、心臓、脳神経…）"
-          autocomplete="off"
-        >
+    <!-- 検索＆複数カテゴリフィルタ -->
+    <section class="controls-section" aria-label="検索と絞り込み">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="キーワード検索（例：重心線、骨学、膝関節、脳神経、嚥下…）"
+            autocomplete="off"
+          >
+        </div>
+        <span id="resultCountText" class="result-count">16件表示中</span>
       </div>
-      <div class="action-row">
-        <button id="randomPickBtn" class="util-btn primary" type="button">🎲 ランダムで1本選ぶ</button>
-        <button id="openGuideBtn" class="util-btn secondary" type="button">📱 ホーム画面に追加</button>
-      </div>
-    </div>
-
-    <!-- 複数カテゴリ対応フィルタボタン -->
-    <nav id="filterChips" class="filter-chips" aria-label="アプリ絞り込み"></nav>
+      <nav id="filterChips" class="filter-chips" aria-label="カテゴリ絞り込み"></nav>
+    </section>
 
     <!-- アプリカード一覧 -->
     <main id="appGrid" class="app-grid"></main>
 
     <!-- フッター -->
     <footer class="portal-footer">
-      <p class="portal-note">※ 各アプリの学習回数・最終学習日時はお使いのブラウザ内に自動保存されます（ログイン不要）。</p>
-      <button id="openResetModalBtn" class="reset-btn" type="button">🗑️ 学習履歴をリセット</button>
+      <button id="openResetModalBtn" class="reset-history-btn" type="button">🗑️ 学習履歴をリセット</button>
+      <p class="portal-note">※ 各アプリの学習回数・最終学習日時はお使いのブラウザ内（localStorage）に自動保存されます。</p>
       <div class="copyright-text">&copy;Created by Shunsuke Usui</div>
     </footer>
   </div>
@@ -813,8 +825,8 @@
       </div>
       <div id="recPreview" class="rec-preview"></div>
       <div class="modal-actions">
-        <button id="recRerollBtn" class="modal-btn-secondary" type="button">🔄 もう1回回す</button>
-        <a id="recOpenLink" class="modal-btn-primary" href="#" target="_blank" rel="noopener noreferrer">今すぐ挑戦する ▶</a>
+        <button id="recRerollBtn" class="modal-btn-secondary" type="button">🔄 もう一度回す</button>
+        <a id="recOpenLink" class="modal-btn-primary" href="#" target="_blank" rel="noopener noreferrer">学習をはじめる →</a>
       </div>
     </div>
   </div>
@@ -849,7 +861,7 @@
     </div>
   </div>
 
-  <!-- モーダル③：学習履歴リセット確認 -->
+  <!-- モーダル③：学習履歴リセット確認（window.confirm不使用） -->
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -873,219 +885,203 @@
   <script>
     /**
      * =========================================================================
-     * 全14本の収録アプリデータ（URL完全設定・国試過去問計323問／10本）
+     * 収録アプリ一覧（全16本）
+     * ※ 各リポジトリのURLや過去問数を変更したい場合は、下の配列を直接編集してください。
+     *   統計バー（公開アプリ数・国試過去問つき本数/総問数）は自動で再計算されます。
      * =========================================================================
      */
     const APPS = [
       {
-        id: "joint-master",
-        title: "関節マスター",
-        icon: "🦴",
-        color: "#1d4ed8",
-        softBg: "#eff6ff",
-        softBorder: "#bfdbfe",
-        categories: ["解剖学", "運動学"],
-        desc: "滑膜関節断面・7形状＆運動軸・リアル膝関節シミュレーター・図タップクイズ・マッチング・仕分け＋国試過去問52問（解剖27＋運動25）。",
-        tags: ["図解あり", "過去問52問", "膝関節", "運動軸", "滑膜関節"],
-        url: "https://maohsince1966-source.github.io/joint_master/",
-        kokushiCount: 52,
-        hasDiagram: true,
-        isNew: true
-      },
-      {
-        id: "swallowing-master",
-        title: "摂食・嚥下マスター",
-        icon: "🍽️",
-        color: "#0f766e",
-        softBg: "#f0fdfa",
-        softBorder: "#99f6e4",
-        categories: ["生理学", "解剖学"],
-        desc: "5期モデルコマ送り図解・順番パズル・マッチング・ひっかけ仕分け・まとめ表＋国試過去問12問。",
-        tags: ["図解あり", "過去問12問", "5期モデル", "誤嚥予防"],
-        url: "https://maohsince1966-source.github.io/swallowing/",
-        kokushiCount: 12,
-        hasDiagram: true,
-        isNew: false
-      },
-      {
-        id: "respiratory-master",
-        title: "呼吸器マスター",
-        icon: "🫁",
-        color: "#0284c7",
-        softBg: "#f0f9ff",
-        softBorder: "#bae6fd",
-        categories: ["生理学", "解剖学"],
-        desc: "換気力学・スパイロメトリー・ガス交換・酸素解離曲線を図解＆クイズで整理＋国試過去問付き。",
-        tags: ["図解あり", "過去問30問", "肺気量分画", "血液ガス"],
-        url: "https://maohsince1966-source.github.io/respiratory_master/",
-        kokushiCount: 30,
-        hasDiagram: true,
-        isNew: false
-      },
-      {
-        id: "heart-master",
-        title: "心臓マスター",
-        icon: "❤️",
-        color: "#dc2626",
-        softBg: "#fef2f2",
-        softBorder: "#fecaca",
-        categories: ["生理学", "解剖学"],
-        desc: "リアル心臓断面での血液循環8ステップ＆刺激伝導系×心電図6ステップ連動図解＋国試過去問付き。",
-        tags: ["図解あり", "過去問30問", "血液循環", "心電図", "心臓の弁"],
-        url: "https://maohsince1966-source.github.io/heart_master/",
-        kokushiCount: 30,
-        hasDiagram: true,
-        isNew: false
-      },
-      {
-        id: "autonomic-nerve",
-        title: "自律神経マスター",
-        icon: "⚖️",
-        color: "#e11d48",
-        softBg: "#fff1f2",
-        softBorder: "#fecdd3",
-        categories: ["生理学", "神経"],
-        desc: "人体スイッチ図解・脊髄ルート図解・図タップクイズ・2択仕分け・3つ集め＋国試過去問27問。",
-        tags: ["図解あり", "過去問27問", "交感・副交感", "単独支配"],
-        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
-        kokushiCount: 27,
-        hasDiagram: true,
-        isNew: false
-      },
-      {
-        id: "muscle-nerve-fiber",
-        title: "筋線維・神経線維マスター",
-        icon: "💪",
-        color: "#7c3aed",
-        softBg: "#f5f3ff",
-        softBorder: "#ddd6fe",
-        categories: ["生理学", "解剖学", "神経"],
-        desc: "骨格筋構造（A・I・H・Z帯）収縮シミュレーター＆図タップクイズ、筋線維タイプ・神経線維分類。",
-        tags: ["図解あり", "A・I・H・Z帯", "サルコメア", "神経線維"],
-        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
-        kokushiCount: 0,
-        hasDiagram: true,
-        isNew: false
-      },
-      {
-        id: "digestive-enzymes",
-        title: "消化酵素マスター",
-        icon: "🍱",
-        color: "#d97706",
-        softBg: "#fffbeb",
-        softBorder: "#fde68a",
-        categories: ["生理学"],
-        desc: "3大栄養素の消化リレー図解・胆汁＆膵液マップ・消化管タップクイズ・マッチング・ひっかけ仕分け。",
-        tags: ["図解あり", "消化リレー", "胆汁・膵液", "吸収ルート"],
-        url: "https://maohsince1966-source.github.io/digestive_enzymes/",
-        kokushiCount: 0,
-        hasDiagram: true,
-        isNew: false
-      },
-      {
-        id: "cranial-nerve",
-        title: "脳神経マスター",
-        icon: "🧠",
-        color: "#9333ea",
-        softBg: "#faf5ff",
-        softBorder: "#e9d5ff",
-        categories: ["神経", "解剖学"],
-        desc: "第Ⅰ〜Ⅻ脳神経の名称・機能（運動/感覚/副交感）・通過孔・障害症状をテンポよく暗記。",
-        tags: ["過去問40問", "脳神経Ⅰ〜Ⅻ", "通過孔"],
-        url: "https://maohsince1966-source.github.io/cranial_nerve/",
-        kokushiCount: 40,
-        hasDiagram: false,
-        isNew: false
-      },
-      {
-        id: "gait-master",
-        title: "歩行マスター",
-        icon: "🚶",
-        color: "#059669",
-        softBg: "#ecfdf5",
-        softBorder: "#a7f3d0",
+        id: "posture_control",
+        title: "⚖️ 姿勢制御マスター",
+        url: "https://maohsince1966-source.github.io/posture_control/",
+        isNew: true,
         categories: ["運動学"],
-        desc: "歩行周期（立脚相・遊脚相）・筋活動・関節運動・異常歩行（トレンデレンブルグ・鶏歩等）を攻略。",
-        tags: ["過去問35問", "歩行周期", "異常歩行"],
-        url: "https://maohsince1966-source.github.io/gait/",
-        kokushiCount: 35,
-        hasDiagram: false,
-        isNew: false
+        hasDiagram: true,
+        kokushiCount: 29,
+        desc: "矢状面の重心線・筋靱帯の安定機構、安定の5条件＆Romberg肢位、椎間板内圧・3つのてこを図解＋国試過去問29問で完全攻略。",
+        tags: ["重心線", "支持基底面", "椎間板内圧", "てこ", "姿勢"],
+        accent: "#0284c7"
       },
       {
-        id: "muscle-matching",
-        title: "筋肉マッチング",
-        icon: "🦴",
-        color: "#ea580c",
-        softBg: "#fff7ed",
-        softBorder: "#fed7aa",
+        id: "osteology",
+        title: "🦴 骨学マスター",
+        url: "https://maohsince1966-source.github.io/osteology/",
+        isNew: false,
+        categories: ["解剖学"],
+        hasDiagram: true,
+        kokushiCount: 25,
+        desc: "長管骨のリアル断面＆骨代謝、手根骨8個・足根骨7個の隣接ハイライトマップ、上腕骨・大腿骨・頸椎リアル図解＋過去問25問。",
+        tags: ["長管骨", "手根骨", "足根骨", "頸椎", "骨代謝"],
+        accent: "#b45309"
+      },
+      {
+        id: "joint_master",
+        title: "🦴 関節マスター",
+        url: "https://maohsince1966-source.github.io/joint_master/",
+        isNew: false,
         categories: ["解剖学", "運動学"],
-        desc: "主要骨格筋の起始・停止・支配神経・作用をマッチング＆クイズで反復トレーニング。",
-        tags: ["過去問45問", "起始・停止", "支配神経"],
-        url: "https://maohsince1966-source.github.io/muscle-matching/",
-        kokushiCount: 45,
-        hasDiagram: false,
-        isNew: false
+        hasDiagram: true,
+        kokushiCount: 52,
+        desc: "滑膜関節の断面構造、7形状の立体＆運動軸アニメ、膝関節の半月板・靱帯・終末強制回旋を図解＋国試過去問52問。",
+        tags: ["滑膜関節", "運動軸", "膝関節", "半月板", "鞍関節"],
+        accent: "#4f46e5"
       },
       {
-        id: "nerve-pathway",
-        title: "神経伝導路パズル",
-        icon: "⚡",
-        color: "#4f46e5",
-        softBg: "#eef2ff",
-        softBorder: "#c7d2fe",
-        categories: ["神経", "解剖学"],
-        desc: "錐体路・後索路・外側脊髄視床路などの交叉部位・中継核・障害部位をパズル形式で整理。",
-        tags: ["過去問32問", "伝導路", "交叉部位"],
-        url: "https://maohsince1966-source.github.io/nerve-matching/",
+        id: "gait",
+        title: "🚶 歩行マスター",
+        url: "https://maohsince1966-source.github.io/gait/",
+        isNew: false,
+        categories: ["運動学"],
+        hasDiagram: true,
+        kokushiCount: 30,
+        desc: "ランチョ・ロス・アミーゴ8相の歩行周期、立脚・遊脚の筋活動、重心移動、異常歩行（トレンデレンブルグ・鶏歩等）を網羅。",
+        tags: ["歩行周期", "異常歩行", "筋活動", "床反力"],
+        accent: "#0d9488"
+      },
+      {
+        id: "cranial_nerve",
+        title: "🧠 脳神経マスター",
+        url: "https://maohsince1966-source.github.io/cranial_nerve/",
+        isNew: false,
+        categories: ["解剖学", "神経"],
+        hasDiagram: true,
+        kokushiCount: 28,
+        desc: "ブロードマン大脳機能局在マップ、頭部＆脳底12脳神経マップ、舌＆外眼筋ミニ図解、図タップクイズで完全攻略。",
+        tags: ["12脳神経", "ブロードマン", "脳幹", "外眼筋"],
+        accent: "#7c3aed"
+      },
+      {
+        id: "digestive_enzymes",
+        title: "🍱 消化酵素マスター",
+        url: "https://maohsince1966-source.github.io/digestive_enzymes/",
+        isNew: false,
+        categories: ["生理学", "解剖学"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "3大栄養素の消化リレーコマ送り、胆汁・膵液の合流＆酵素活性化マップ、消化管タップクイズで吸収ルートまで定着。",
+        tags: ["3大栄養素", "胆汁・膵液", "酵素活性化", "門脈"],
+        accent: "#ea580c"
+      },
+      {
+        id: "heart",
+        title: "❤️ 心臓マスター",
+        url: "https://maohsince1966-source.github.io/heart/",
+        isNew: false,
+        categories: ["解剖学", "生理学"],
+        hasDiagram: true,
+        kokushiCount: 35,
+        desc: "4つの心腔と弁膜、体循環・肺循環、刺激伝導系と心電図の基礎を視覚的に学ぶ循環器マスターアプリ。",
+        tags: ["循環器", "刺激伝導系", "心電図", "弁膜"],
+        accent: "#e11d48"
+      },
+      {
+        id: "respiratory",
+        title: "🫁 呼吸器マスター",
+        url: "https://maohsince1966-source.github.io/respiratory/",
+        isNew: false,
+        categories: ["解剖学", "生理学"],
+        hasDiagram: true,
         kokushiCount: 32,
-        hasDiagram: false,
-        isNew: false
+        desc: "肺気量分画・スパイロメトリー・ガス交換・呼吸筋・閉塞性/拘束性換気障害を3分で徹底整理。",
+        tags: ["肺気量分画", "ガス交換", "呼吸筋", "換気障害"],
+        accent: "#0ea5e9"
       },
       {
-        id: "dermatome",
-        title: "デルマトーム",
-        icon: "🗺️",
-        color: "#2563eb",
-        softBg: "#eff6ff",
-        softBorder: "#bfdbfe",
-        categories: ["神経", "解剖学"],
-        desc: "脊髄髄節（C4〜S1など）と皮膚分節・キーマッスル・深部腱反射の対応をスピード確認。",
-        tags: ["皮膚分節", "脊髄髄節", "感覚支配"],
-        url: "https://maohsince1966-source.github.io/dermatome/",
-        kokushiCount: 0,
-        hasDiagram: false,
-        isNew: false
+        id: "swallowing",
+        title: "🍽️ 摂食・嚥下マスター",
+        url: "https://maohsince1966-source.github.io/swallowing/",
+        isNew: false,
+        categories: ["解剖学", "生理学"],
+        hasDiagram: true,
+        kokushiCount: 26,
+        desc: "嚥下5期モデル・咽頭期のメカニズム・関与する脳神経・誤嚥評価と代償法をイラスト＆クイズで学習。",
+        tags: ["嚥下5期", "誤嚥", "咽頭期", "脳神経"],
+        accent: "#d97706"
       },
       {
-        id: "hormone-master",
-        title: "ホルモンマスター",
-        icon: "🧪",
-        color: "#6d28d9",
-        softBg: "#f5f3ff",
-        softBorder: "#ddd6fe",
-        categories: ["生理学"],
-        desc: "下垂体・甲状腺・副腎・膵臓などの内分泌ホルモンと分泌器官・作用・亢進/低下症を整理。",
-        tags: ["過去問20問", "内分泌", "フィードバック"],
-        url: "https://maohsince1966-source.github.io/hormone/",
-        kokushiCount: 20,
-        hasDiagram: false,
-        isNew: false
-      },
-      {
-        id: "excretion-master",
-        title: "排尿・排便マスター",
-        icon: "🚽",
-        color: "#0d9488",
-        softBg: "#f0fdfa",
-        softBorder: "#99f6e4",
+        id: "autonomic_nerve",
+        title: "⚡ 自律神経マスター",
+        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
+        isNew: false,
         categories: ["生理学", "神経"],
-        desc: "蓄尿・排尿反射、下腹神経・骨盤神経・陰部神経の支配と排便メカニズムを図解＆クイズで整理。",
-        tags: ["過去問0問", "排尿反射", "骨盤・下腹・陰部神経"],
-        url: "https://maohsince1966-source.github.io/urination_defecation/",
-        kokushiCount: 0,
+        hasDiagram: true,
+        kokushiCount: 30,
+        desc: "交感神経・副交感神経の臓器別作用、神経伝達物質（ACh・NA）、受容体を図解とクイズで完全整理。",
+        tags: ["交感神経", "副交感神経", "受容体", "二重支配"],
+        accent: "#16a34a"
+      },
+      {
+        id: "endocrine",
+        title: "🧬 内分泌・ホルモンマスター",
+        url: "https://maohsince1966-source.github.io/endocrine/",
+        isNew: false,
+        categories: ["生理学"],
         hasDiagram: false,
-        isNew: false
+        kokushiCount: 34,
+        desc: "視床下部・下垂体・甲状腺・副腎・膵臓の主要ホルモンとフィードバック機構、分泌異常疾患を網羅。",
+        tags: ["ホルモン", "下垂体", "副腎", "フィードバック"],
+        accent: "#9333ea"
+      },
+      {
+        id: "excretion",
+        title: "🚽 排尿・排便マスター",
+        url: "https://maohsince1966-source.github.io/excretion/",
+        isNew: false,
+        categories: ["生理学", "神経"],
+        hasDiagram: false,
+        kokushiCount: 20,
+        desc: "蓄尿・排尿反射の神経支配（骨盤・下腹・陰部神経）、神経因性膀胱の分類と排便メカニズムを攻略。",
+        tags: ["排尿反射", "骨盤神経", "陰部神経", "排便"],
+        accent: "#0891b2"
+      },
+      {
+        id: "muscle_fiber",
+        title: "💪 筋線維マスター",
+        url: "https://maohsince1966-source.github.io/muscle_fiber/",
+        isNew: false,
+        categories: ["生理学", "運動学"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "サルコメア（筋節）の滑り説・赤筋(Type I)と白筋(Type II)・筋収縮のエネルギー代謝を図解で学習。",
+        tags: ["サルコメア", "滑り説", "Type I/II", "ATP"],
+        accent: "#dc2626"
+      },
+      {
+        id: "muscle_matching",
+        title: "🏋️ 筋マッチング",
+        url: "https://maohsince1966-source.github.io/muscle_matching/",
+        isNew: false,
+        categories: ["解剖学", "運動学"],
+        hasDiagram: false,
+        kokushiCount: 16,
+        desc: "主要骨格筋の起始・停止・作用・支配神経をテンポよくマッチング＆仕分けで暗記する定番ドリル。",
+        tags: ["起始停止", "支配神経", "作用", "骨格筋"],
+        accent: "#2563eb"
+      },
+      {
+        id: "nerve_pathway",
+        title: "🔀 神経伝導路パズル",
+        url: "https://maohsince1966-source.github.io/nerve_pathway/",
+        isNew: false,
+        categories: ["解剖学", "神経"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "錐体路（皮質脊髄路）・後索-内側毛帯路・脊髄視床路の交叉部位と障害レベルをパズル形式で理解。",
+        tags: ["錐体路", "脊髄視床路", "後索路", "交叉"],
+        accent: "#4338ca"
+      },
+      {
+        id: "sensory_organs",
+        title: "👁️ 感覚器マスター",
+        url: "https://maohsince1966-source.github.io/sensory_organs/",
+        isNew: false,
+        categories: ["解剖学", "生理学"],
+        hasDiagram: false,
+        kokushiCount: 20,
+        desc: "視覚（網膜・視覚路）・聴覚（コルチ器）・平衡覚（半規管・耳石器）の構造と伝導路を短時間で復習。",
+        tags: ["視覚路", "聴覚", "平衡覚", "半規管"],
+        accent: "#059669"
       }
     ];
 
@@ -1099,7 +1095,7 @@
     let activeFilter = "すべて";
     let searchQuery = "";
     let currentRecommendedApp = null;
-    let rouletteTimer = null;
+    let rouletteTimeout = null;
     let toastTimer = null;
 
     function loadPortalData() {
@@ -1108,7 +1104,7 @@
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (!raw || typeof raw !== "object") return fallback;
         const counts = (raw.counts && typeof raw.counts === "object") ? raw.counts : {};
-        const sumCounts = Object.values(counts).reduce((s, n) => s + (Number(n) || 0), 0);
+        const sumCounts = Object.values(counts).reduce((sum, n) => sum + (Number(n) || 0), 0);
         return {
           counts,
           lastStudied: (raw.lastStudied && typeof raw.lastStudied === "object") ? raw.lastStudied : {},
@@ -1129,19 +1125,20 @@
       } catch (e) {}
     }
 
-    function formatNowDateTime() {
+    function formatNowTimestamp() {
       const d = new Date();
+      const yyyy = d.getFullYear();
       const mm = String(d.getMonth() + 1).padStart(2, "0");
       const dd = String(d.getDate()).padStart(2, "0");
       const hh = String(d.getHours()).padStart(2, "0");
       const mi = String(d.getMinutes()).padStart(2, "0");
-      return `${mm}/${dd} ${hh}:${mi}`;
+      return `${yyyy}/${mm}/${dd} ${hh}:${mi}`;
     }
 
     function recordStudy(appId) {
       const data = loadPortalData();
       data.counts[appId] = (data.counts[appId] || 0) + 1;
-      data.lastStudied[appId] = formatNowDateTime();
+      data.lastStudied[appId] = formatNowTimestamp();
       data.totalSessions = (data.totalSessions || 0) + 1;
       savePortalData(data);
       renderAll();
@@ -1178,9 +1175,9 @@
     }
 
     function closeModal(id) {
-      if (id === "recommendModal" && rouletteTimer) {
-        clearInterval(rouletteTimer);
-        rouletteTimer = null;
+      if (id === "recommendModal" && rouletteTimeout) {
+        clearTimeout(rouletteTimeout);
+        rouletteTimeout = null;
       }
       document.getElementById(id).classList.remove("open");
     }
@@ -1247,6 +1244,8 @@
 
     function renderAppGrid(data) {
       const filtered = getFilteredApps();
+      document.getElementById("resultCountText").textContent = `${filtered.length}件表示中`;
+
       const gridEl = document.getElementById("appGrid");
       gridEl.innerHTML = "";
 
@@ -1255,7 +1254,7 @@
         empty.className = "empty-state";
         empty.innerHTML = `
           <div>条件に一致するアプリが見つかりませんでした。<br>検索ワードやカテゴリフィルタを変更してみてください。</div>
-          <button id="resetFilterEmptyBtn" class="reset-filter-btn" type="button">フィルタをリセット</button>
+          <button id="resetFilterEmptyBtn" class="reset-filter-btn" type="button">条件をリセット</button>
         `;
         gridEl.appendChild(empty);
         document.getElementById("resetFilterEmptyBtn").onclick = () => {
@@ -1273,43 +1272,38 @@
 
         const newBadge = app.isNew ? `<span class="new-badge">NEW</span>` : "";
         const catBadges = app.categories.map(c => `<span class="cat-badge">${escapeHtml(c)}</span>`).join("");
-        const kokushiBadge = app.kokushiCount > 0 ? `<span class="kokushi-badge">🎓 国試${app.kokushiCount}問</span>` : "";
-        const diagramBadge = app.hasDiagram ? `<span class="diagram-badge">🖼️ 図解</span>` : "";
+        const diagramBadge = app.hasDiagram ? `<span class="diagram-badge">図解あり</span>` : "";
+        const kokushiBadge = app.kokushiCount > 0 ? `<span class="kokushi-badge">過去問${app.kokushiCount}問</span>` : "";
 
         const studyBadge = count > 0
           ? `<span class="study-count-badge">学習 ${count}回</span>`
           : `<span class="study-count-badge unstudied">未学習</span>`;
 
-        const lastText = lastDate ? `最終学習：${escapeHtml(lastDate)}` : "タップして3分チャレンジ！";
+        const lastText = lastDate ? `最終: ${escapeHtml(lastDate)}` : "3分でサクッと復習！";
         const tagsHtml = app.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("");
 
         const card = document.createElement("article");
         card.className = "app-card";
         card.id = `card-${app.id}`;
-        card.style.setProperty("--accent", app.color);
-        card.style.setProperty("--accent-soft", app.softBg);
-        card.style.setProperty("--accent-border", app.softBorder);
+        card.style.setProperty("--accent", app.accent);
 
         card.innerHTML = `
           <div class="card-top">
             <div class="badge-row">
               ${newBadge}
               ${catBadges}
-              ${kokushiBadge}
               ${diagramBadge}
+              ${kokushiBadge}
             </div>
             ${studyBadge}
           </div>
-          <div class="card-title-row">
-            <span class="app-icon-box">${app.icon}</span>
-            <h2 class="app-title">${escapeHtml(app.title)}</h2>
-          </div>
+          <h2 class="app-title">${escapeHtml(app.title)}</h2>
           <p class="app-desc">${escapeHtml(app.desc)}</p>
           <div class="tag-row">${tagsHtml}</div>
           <div class="card-footer">
             <span class="last-studied-text">${lastText}</span>
             <a class="launch-link" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer">
-              学習をはじめる ▶
+              学習をはじめる →
             </a>
           </div>
         `;
@@ -1331,36 +1325,35 @@
 
     /**
      * =========================================================================
-     * ルーレット演出付き「🎲 ランダムで1本選ぶ」モーダル
+     * 減速ルーレット演出付き「🎲 ランダムで1本選ぶ」モーダル
      * =========================================================================
      */
     function renderRecommendPreview(app, isSpinning) {
       const preview = document.getElementById("recPreview");
       preview.classList.toggle("spinning", isSpinning);
-      preview.style.borderTopColor = app.color;
+      preview.style.borderTopColor = app.accent;
 
       const newHtml = app.isNew ? `<span class="new-badge">NEW</span>` : "";
-      const kokushiHtml = app.kokushiCount > 0 ? `<span class="kokushi-badge">🎓 国試${app.kokushiCount}問</span>` : "";
       const catsHtml = app.categories.map(c => `<span class="cat-badge">${escapeHtml(c)}</span>`).join("");
+      const diagramHtml = app.hasDiagram ? `<span class="diagram-badge">図解あり</span>` : "";
+      const kokushiHtml = app.kokushiCount > 0 ? `<span class="kokushi-badge">過去問${app.kokushiCount}問</span>` : "";
 
       preview.innerHTML = `
         <div class="badge-row">
           ${newHtml}
           ${catsHtml}
+          ${diagramHtml}
           ${kokushiHtml}
         </div>
-        <div class="card-title-row">
-          <span class="app-icon-box" style="background:${app.softBg}; border-color:${app.softBorder};">${app.icon}</span>
-          <strong style="font-size:1.04rem; line-height:1.3;">${escapeHtml(app.title)}</strong>
-        </div>
+        <strong style="font-size:1.06rem; line-height:1.3; color:var(--text);">${escapeHtml(app.title)}</strong>
         <p style="margin:0; font-size:0.8rem; color:var(--text-sub); line-height:1.5;">${escapeHtml(app.desc)}</p>
       `;
     }
 
     function startRoulettePick() {
-      if (rouletteTimer) {
-        clearInterval(rouletteTimer);
-        rouletteTimer = null;
+      if (rouletteTimeout) {
+        clearTimeout(rouletteTimeout);
+        rouletteTimeout = null;
       }
 
       let pool = getFilteredApps();
@@ -1381,21 +1374,24 @@
 
       openModal("recommendModal");
 
-      let ticks = 0;
-      const maxTicks = 10;
-      rouletteTimer = setInterval(() => {
-        ticks++;
-        const tempApp = pool[Math.floor(Math.random() * pool.length)];
-        renderRecommendPreview(tempApp, true);
+      // 徐々に減速するルーレット演出
+      const delays = [55, 65, 75, 90, 110, 135, 165, 200, 250];
+      let step = 0;
 
-        if (ticks >= maxTicks) {
-          clearInterval(rouletteTimer);
-          rouletteTimer = null;
+      function tick() {
+        if (step < delays.length) {
+          const tempApp = pool[Math.floor(Math.random() * pool.length)];
+          renderRecommendPreview(tempApp, true);
+          const d = delays[step];
+          step++;
+          rouletteTimeout = setTimeout(tick, d);
+        } else {
+          rouletteTimeout = null;
           renderRecommendPreview(chosen, false);
 
           openLink.href = chosen.url;
-          openLink.style.background = chosen.color;
-          openLink.textContent = "今すぐ挑戦する ▶";
+          openLink.style.background = chosen.accent;
+          openLink.textContent = "学習をはじめる →";
           openLink.classList.remove("disabled");
           rerollBtn.disabled = false;
 
@@ -1406,7 +1402,9 @@
             setTimeout(() => targetCard.classList.remove("highlight-pulse"), 1800);
           }
         }
-      }, 75);
+      }
+
+      tick();
     }
 
     /**
