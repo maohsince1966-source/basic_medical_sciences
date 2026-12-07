@@ -777,8 +777,8 @@
           <span id="statTotalApps" class="stat-value">全16本</span>
         </div>
         <div class="stat-item">
-          <span class="stat-label">国試過去問つき</span>
-          <span id="statKokushiApps" class="stat-value gold">0本 / 計0問</span>
+          <span class="stat-label">図解あり</span>
+          <span id="statDiagramApps" class="stat-value gold">15本</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">累計学習回数</span>
@@ -885,9 +885,7 @@
   <script>
     /**
      * =========================================================================
-     * 収録アプリ一覧（全16本）
-     * ※ 各リポジトリのURLや過去問数を変更したい場合は、下の配列を直接編集してください。
-     *   統計バー（公開アプリ数・国試過去問つき本数/総問数）は自動で再計算されます。
+     * 収録アプリ一覧（全16本・URL.txt準拠）
      * =========================================================================
      */
     const APPS = [
@@ -899,7 +897,7 @@
         categories: ["運動学"],
         hasDiagram: true,
         kokushiCount: 29,
-        desc: "矢状面の重心線・筋靱帯の安定機構、安定の5条件＆Romberg肢位、椎間板内圧・3つのてこを図解＋国試過去問29問で完全攻略。",
+        desc: "重心線（矢状面）・安定の5条件・椎間板内圧・てこをSVG図解と国試過去問29問で完全攻略。",
         tags: ["重心線", "支持基底面", "椎間板内圧", "てこ", "姿勢"],
         accent: "#0284c7"
       },
@@ -911,19 +909,19 @@
         categories: ["解剖学"],
         hasDiagram: true,
         kokushiCount: 25,
-        desc: "長管骨のリアル断面＆骨代謝、手根骨8個・足根骨7個の隣接ハイライトマップ、上腕骨・大腿骨・頸椎リアル図解＋過去問25問。",
+        desc: "長管骨の断面・手足根骨の隣接ハイライトマップ・部位別解剖をリアルSVGと過去問25問で学習。",
         tags: ["長管骨", "手根骨", "足根骨", "頸椎", "骨代謝"],
         accent: "#b45309"
       },
       {
         id: "joint_master",
-        title: "🦴 関節マスター",
+        title: "🦵 関節マスター",
         url: "https://maohsince1966-source.github.io/joint_master/",
         isNew: false,
         categories: ["解剖学", "運動学"],
         hasDiagram: true,
         kokushiCount: 52,
-        desc: "滑膜関節の断面構造、7形状の立体＆運動軸アニメ、膝関節の半月板・靱帯・終末強制回旋を図解＋国試過去問52問。",
+        desc: "滑膜関節の構造・7つの形状＆運動軸・膝関節のバイオメカニクスを過去問52問付きで徹底解説。",
         tags: ["滑膜関節", "運動軸", "膝関節", "半月板", "鞍関節"],
         accent: "#4f46e5"
       },
@@ -934,9 +932,9 @@
         isNew: false,
         categories: ["運動学"],
         hasDiagram: true,
-        kokushiCount: 30,
-        desc: "ランチョ・ロス・アミーゴ8相の歩行周期、立脚・遊脚の筋活動、重心移動、異常歩行（トレンデレンブルグ・鶏歩等）を網羅。",
-        tags: ["歩行周期", "異常歩行", "筋活動", "床反力"],
+        kokushiCount: 20,
+        desc: "歩行周期（ランチョ方式）・筋活動・重心移動・異常歩行の定番パターンをスッキリ整理。",
+        tags: ["歩行周期", "異常歩行", "筋活動", "重心移動"],
         accent: "#0d9488"
       },
       {
@@ -946,8 +944,8 @@
         isNew: false,
         categories: ["解剖学", "神経"],
         hasDiagram: true,
-        kokushiCount: 28,
-        desc: "ブロードマン大脳機能局在マップ、頭部＆脳底12脳神経マップ、舌＆外眼筋ミニ図解、図タップクイズで完全攻略。",
+        kokushiCount: 0,
+        desc: "12脳神経の頭部・脳底マップ、大脳機能局在（ブロードマン）、舌・外眼筋の支配を図解で定着。",
         tags: ["12脳神経", "ブロードマン", "脳幹", "外眼筋"],
         accent: "#7c3aed"
       },
@@ -956,35 +954,83 @@
         title: "🍱 消化酵素マスター",
         url: "https://maohsince1966-source.github.io/digestive_enzymes/",
         isNew: false,
-        categories: ["生理学", "解剖学"],
+        categories: ["生理学"],
         hasDiagram: true,
         kokushiCount: 0,
-        desc: "3大栄養素の消化リレーコマ送り、胆汁・膵液の合流＆酵素活性化マップ、消化管タップクイズで吸収ルートまで定着。",
+        desc: "3大栄養素の消化リレー・胆汁と膵液の合流マップ・酵素活性化スイッチをコマ送り図解で理解。",
         tags: ["3大栄養素", "胆汁・膵液", "酵素活性化", "門脈"],
         accent: "#ea580c"
       },
       {
-        id: "heart",
+        id: "muscle_nerve_fiber",
+        title: "⚡ 筋線維・神経線維マスター",
+        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
+        isNew: false,
+        categories: ["生理学", "神経"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "遅筋/速筋（TypeⅠ・Ⅱ）と神経線維分類（A〜C群・Ⅰ〜Ⅳ群）・伝導速度をテンポよく暗記。",
+        tags: ["TypeⅠ・Ⅱ", "神経線維分類", "伝導速度", "跳躍伝導"],
+        accent: "#dc2626"
+      },
+      {
+        id: "autonomic_nerve",
+        title: "🌿 自律神経マスター",
+        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
+        isNew: false,
+        categories: ["生理学", "神経"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "交感神経と副交感神経の臓器別作用・受容体（α/β/M）・神経伝達物質を対比してマスター。",
+        tags: ["交感神経", "副交感神経", "受容体", "二重支配"],
+        accent: "#16a34a"
+      },
+      {
+        id: "urination_defecation",
+        title: "🚽 排尿・排便マスター",
+        url: "https://maohsince1966-source.github.io/urination_defecation/",
+        isNew: false,
+        categories: ["生理学", "神経"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "蓄尿・排尿の神経支配（骨盤・下腹・陰部神経）と排便反射のメカニズムをわかりやすく整理。",
+        tags: ["排尿反射", "骨盤神経", "下腹神経", "陰部神経"],
+        accent: "#0891b2"
+      },
+      {
+        id: "hormone",
+        title: "🧪 内分泌・ホルモンマスター",
+        url: "https://maohsince1966-source.github.io/hormone/",
+        isNew: false,
+        categories: ["生理学"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "下垂体・甲状腺・副腎・膵臓などの内分泌器官とホルモン作用・フィードバック機構を網羅。",
+        tags: ["ホルモン", "下垂体", "甲状腺", "副腎"],
+        accent: "#9333ea"
+      },
+      {
+        id: "heart_master",
         title: "❤️ 心臓マスター",
         url: "https://maohsince1966-source.github.io/heart_master/",
         isNew: false,
         categories: ["解剖学", "生理学"],
         hasDiagram: true,
-        kokushiCount: 35,
-        desc: "4つの心腔と弁膜、体循環・肺循環、刺激伝導系と心電図の基礎を視覚的に学ぶ循環器マスターアプリ。",
+        kokushiCount: 0,
+        desc: "心臓の弁・血流ルート・刺激伝導系・心電図の基礎を視覚的に学べる循環器モジュール。",
         tags: ["循環器", "刺激伝導系", "心電図", "弁膜"],
         accent: "#e11d48"
       },
       {
-        id: "respiratory",
+        id: "respiratory_master",
         title: "🫁 呼吸器マスター",
         url: "https://maohsince1966-source.github.io/respiratory_master/",
         isNew: false,
         categories: ["解剖学", "生理学"],
         hasDiagram: true,
-        kokushiCount: 32,
-        desc: "肺気量分画・スパイロメトリー・ガス交換・呼吸筋・閉塞性/拘束性換気障害を3分で徹底整理。",
-        tags: ["肺気量分画", "ガス交換", "呼吸筋", "換気障害"],
+        kokushiCount: 0,
+        desc: "肺気量分画・呼吸筋の作用・ガス交換・換気血流比など呼吸生理の頻出ポイントを攻略。",
+        tags: ["肺気量分画", "呼吸筋", "ガス交換", "換気血流比"],
         accent: "#0ea5e9"
       },
       {
@@ -994,94 +1040,46 @@
         isNew: false,
         categories: ["解剖学", "生理学"],
         hasDiagram: true,
-        kokushiCount: 26,
-        desc: "嚥下5期モデル・咽頭期のメカニズム・関与する脳神経・誤嚥評価と代償法をイラスト＆クイズで学習。",
-        tags: ["嚥下5期", "誤嚥", "咽頭期", "脳神経"],
+        kokushiCount: 0,
+        desc: "嚥下の5期モデル・嚥下反射と関与する脳神経・誤嚥防止のメカニズムを臨床視点で学習。",
+        tags: ["嚥下5期", "誤嚥防止", "嚥下反射", "脳神経"],
         accent: "#d97706"
       },
       {
-        id: "autonomic_nerve",
-        title: "⚡ 自律神経マスター",
-        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
-        isNew: false,
-        categories: ["生理学", "神経"],
-        hasDiagram: true,
-        kokushiCount: 30,
-        desc: "交感神経・副交感神経の臓器別作用、神経伝達物質（ACh・NA）、受容体を図解とクイズで完全整理。",
-        tags: ["交感神経", "副交感神経", "受容体", "二重支配"],
-        accent: "#16a34a"
-      },
-      {
-        id: "endocrine",
-        title: "🧬 内分泌・ホルモンマスター",
-        url: "https://maohsince1966-source.github.io/hormone/",
-        isNew: false,
-        categories: ["生理学"],
-        hasDiagram: false,
-        kokushiCount: 34,
-        desc: "視床下部・下垂体・甲状腺・副腎・膵臓の主要ホルモンとフィードバック機構、分泌異常疾患を網羅。",
-        tags: ["ホルモン", "下垂体", "副腎", "フィードバック"],
-        accent: "#9333ea"
-      },
-      {
-        id: "excretion",
-        title: "🚽 排尿・排便マスター",
-        url: "https://maohsince1966-source.github.io/urination_defecation/",
-        isNew: false,
-        categories: ["生理学", "神経"],
-        hasDiagram: false,
-        kokushiCount: 20,
-        desc: "蓄尿・排尿反射の神経支配（骨盤・下腹・陰部神経）、神経因性膀胱の分類と排便メカニズムを攻略。",
-        tags: ["排尿反射", "骨盤神経", "陰部神経", "排便"],
-        accent: "#0891b2"
-      },
-      {
-        id: "muscle_fiber",
-        title: "💪 筋線維マスター",
-        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
-        isNew: false,
-        categories: ["生理学", "運動学"],
-        hasDiagram: true,
-        kokushiCount: 0,
-        desc: "サルコメア（筋節）の滑り説・赤筋(Type I)と白筋(Type II)・筋収縮のエネルギー代謝を図解で学習。",
-        tags: ["サルコメア", "滑り説", "Type I/II", "ATP"],
-        accent: "#dc2626"
-      },
-      {
-        id: "muscle_matching",
-        title: "🏋️ 筋マッチング",
-        url: "https://maohsince1966-source.github.io/muscle-matching/",
-        isNew: false,
-        categories: ["解剖学", "運動学"],
-        hasDiagram: false,
-        kokushiCount: 16,
-        desc: "主要骨格筋の起始・停止・作用・支配神経をテンポよくマッチング＆仕分けで暗記する定番ドリル。",
-        tags: ["起始停止", "支配神経", "作用", "骨格筋"],
-        accent: "#2563eb"
-      },
-      {
-        id: "nerve_pathway",
-        title: "🔀 神経伝導路パズル",
-        url: "https://maohsince1966-source.github.io/nerve-matching/",
+        id: "dermatome",
+        title: "🗺️ デルマトーム",
+        url: "https://maohsince1966-source.github.io/dermatome/",
         isNew: false,
         categories: ["解剖学", "神経"],
         hasDiagram: true,
         kokushiCount: 0,
-        desc: "錐体路（皮質脊髄路）・後索-内側毛帯路・脊髄視床路の交叉部位と障害レベルをパズル形式で理解。",
+        desc: "脊髄神経の皮膚分節（デルマトーム）と主要ランドマーク（乳頭T4・臍T10など）を図で確認。",
+        tags: ["皮膚分節", "脊髄神経", "T4", "T10"],
+        accent: "#059669"
+      },
+      {
+        id: "nerve_matching",
+        title: "🧩 神経伝導路パズル",
+        url: "https://maohsince1966-source.github.io/nerve-matching/",
+        isNew: false,
+        categories: ["神経"],
+        hasDiagram: true,
+        kokushiCount: 0,
+        desc: "錐体路・脊髄視床路・後索路などの上行性・下行性伝導路と交叉部位をパズル感覚で整理。",
         tags: ["錐体路", "脊髄視床路", "後索路", "交叉"],
         accent: "#4338ca"
       },
       {
-        id: "sensory_organs",
-        title: "👁️ 感覚器マスター",
-        url: "https://maohsince1966-source.github.io/sensory_organs/",
+        id: "muscle_matching",
+        title: "💪 筋マッチング",
+        url: "https://maohsince1966-source.github.io/muscle-matching/",
         isNew: false,
-        categories: ["解剖学", "生理学"],
+        categories: ["解剖学", "運動学"],
         hasDiagram: false,
-        kokushiCount: 20,
-        desc: "視覚（網膜・視覚路）・聴覚（コルチ器）・平衡覚（半規管・耳石器）の構造と伝導路を短時間で復習。",
-        tags: ["視覚路", "聴覚", "平衡覚", "半規管"],
-        accent: "#059669"
+        kokushiCount: 0,
+        desc: "主要な骨格筋の起始・停止・作用・支配神経をテンポよくペア合わせして記憶に定着。",
+        tags: ["起始停止", "支配神経", "作用", "骨格筋"],
+        accent: "#2563eb"
       }
     ];
 
@@ -1208,11 +1206,10 @@
 
     function renderStats(data) {
       const totalApps = APPS.length;
-      const kokushiApps = APPS.filter(a => a.kokushiCount > 0);
-      const totalKokushiQ = kokushiApps.reduce((sum, a) => sum + (Number(a.kokushiCount) || 0), 0);
+      const diagramApps = APPS.filter(a => a.hasDiagram).length;
 
       document.getElementById("statTotalApps").textContent = `全${totalApps}本`;
-      document.getElementById("statKokushiApps").textContent = `${kokushiApps.length}本 / 計${totalKokushiQ}問`;
+      document.getElementById("statDiagramApps").textContent = `${diagramApps}本`;
       document.getElementById("statTotalSessions").textContent = `${data.totalSessions}回`;
     }
 
