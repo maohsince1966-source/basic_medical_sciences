@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>🎓 OT基礎医学 3分学習ポータル（全16本）</title>
+  <title>🎓 OT基礎医学 3分学習ポータル（全18本）</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -86,7 +86,7 @@
 
     .brand-sub {
       margin: 5px 0 0;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: rgba(255, 255, 255, 0.9);
       line-height: 1.45;
@@ -136,7 +136,7 @@
 
     .stats-bar {
       display: grid;
-      grid-template-columns: 0.9fr 1.3fr 0.9fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(6px);
@@ -167,7 +167,7 @@
     }
 
     .stat-value {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -350,12 +350,18 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      text-decoration: none;
+      color: inherit;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .app-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+    }
+
+    .app-card:active {
+      transform: scale(0.985);
     }
 
     .app-card.highlight-pulse {
@@ -452,22 +458,6 @@
       line-height: 1.55;
     }
 
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag-chip {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -485,25 +475,18 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .launch-link {
+    .launch-pill {
       background: var(--accent, var(--indigo));
       color: #ffffff;
-      text-decoration: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.8rem;
+      padding: 8px 13px;
+      font-size: 0.79rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: opacity 0.15s, transform 0.1s;
       flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-    }
-
-    .launch-link:active {
-      transform: scale(0.96);
-      opacity: 0.9;
     }
 
     /* エンプティステート */
@@ -763,7 +746,7 @@
       <div class="hero-top">
         <div>
           <h1 class="brand-title">🎓 OT基礎医学 3分学習ポータル</h1>
-          <p class="brand-sub">スキマ時間3分で国試の基礎を定着！図解＆過去問つき学習アプリ集</p>
+          <p class="brand-sub">作業療法学科 1〜4年次 国試・実習対策</p>
         </div>
         <div class="header-actions">
           <button id="randomPickBtn" class="header-btn roulette" type="button">🎲 ランダムで1本選ぶ</button>
@@ -774,11 +757,11 @@
       <div class="stats-bar" aria-label="学習統計">
         <div class="stat-item">
           <span class="stat-label">公開アプリ数</span>
-          <span id="statTotalApps" class="stat-value">全16本</span>
+          <span id="statTotalApps" class="stat-value">全18本</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">図解あり</span>
-          <span id="statDiagramApps" class="stat-value gold">15本</span>
+          <span id="statDiagramApps" class="stat-value gold">0本</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">累計学習回数</span>
@@ -787,7 +770,7 @@
       </div>
     </header>
 
-    <!-- 検索＆複数カテゴリフィルタ -->
+    <!-- 検索＆カテゴリ絞り込みチップ -->
     <section class="controls-section" aria-label="検索と絞り込み">
       <div class="search-row">
         <div class="search-wrap">
@@ -796,11 +779,11 @@
             id="searchInput"
             class="search-input"
             type="search"
-            placeholder="キーワード検索（例：重心線、骨学、膝関節、脳神経、嚥下…）"
+            placeholder="キーワード検索（例：METs、重心線、骨学、脳神経、嚥下…）"
             autocomplete="off"
           >
         </div>
-        <span id="resultCountText" class="result-count">16件表示中</span>
+        <span id="resultCountText" class="result-count">18件表示中</span>
       </div>
       <nav id="filterChips" class="filter-chips" aria-label="カテゴリ絞り込み"></nav>
     </section>
@@ -810,13 +793,13 @@
 
     <!-- フッター -->
     <footer class="portal-footer">
-      <button id="openResetModalBtn" class="reset-history-btn" type="button">🗑️ 学習履歴をリセット</button>
+      <button id="openResetModalBtn" class="reset-history-btn" type="button">🗑️ 履歴リセット</button>
       <p class="portal-note">※ 各アプリの学習回数・最終学習日時はお使いのブラウザ内（localStorage）に自動保存されます。</p>
       <div class="copyright-text">&copy;Created by Shunsuke Usui</div>
     </footer>
   </div>
 
-  <!-- モーダル①：ルーレット演出付きランダム選出 -->
+  <!-- モーダル①：減速ルーレット演出付きランダム選出 -->
   <div id="recommendModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="recModalTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -861,7 +844,7 @@
     </div>
   </div>
 
-  <!-- モーダル③：学習履歴リセット確認（window.confirm不使用） -->
+  <!-- モーダル③：履歴リセット確認（window.confirm不使用） -->
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -885,201 +868,189 @@
   <script>
     /**
      * =========================================================================
-     * 収録アプリ一覧（全16本・URL.txt準拠）
+     * 収録アプリ一覧（全18本・正確なURL設定済み）
      * =========================================================================
      */
     const APPS = [
       {
-        id: "posture_control",
-        title: "⚖️ 姿勢制御マスター",
-        url: "https://maohsince1966-source.github.io/posture_control/",
+        id: "metabolism",
+        icon: "🔥",
+        title: "代謝・METsマスター",
+        url: "https://maohsince1966-source.github.io/metabolism/",
         isNew: true,
-        categories: ["運動学"],
-        hasDiagram: true,
-        kokushiCount: 29,
-        desc: "重心線（矢状面）・安定の5条件・椎間板内圧・てこをSVG図解と国試過去問29問で完全攻略。",
-        tags: ["重心線", "支持基底面", "椎間板内圧", "てこ", "姿勢"],
-        accent: "#0284c7"
+        categories: ["生理学", "内部障害", "過去問あり", "図解あり"],
+        desc: "基礎代謝・RQ/SDA・METs計算シミュレーター・3/7METs臨床制限・国試過去問24問を収録。",
+        accent: "#ea580c"
+      },
+      {
+        id: "kinesiology",
+        icon: "💪",
+        title: "四肢と体幹の運動マスター",
+        url: "https://maohsince1966-source.github.io/kinesiology/",
+        isNew: true,
+        categories: ["運動学", "解剖学", "過去問あり"],
+        desc: "筋の作用・回旋方向・呼吸筋・遠心性収縮のマッチング＆高速仕分け・国試過去問131問を収録。",
+        accent: "#1d4ed8"
+      },
+      {
+        id: "posture_control",
+        icon: "⚖️",
+        title: "姿勢制御マスター",
+        url: "https://maohsince1966-source.github.io/posture_control/",
+        isNew: false,
+        categories: ["運動学", "過去問あり", "図解あり"],
+        desc: "矢状面重心線・安定5条件・椎間板内圧・3つのてこ図解と国試過去問29問を収録。",
+        accent: "#0f766e"
       },
       {
         id: "osteology",
-        title: "🦴 骨学マスター",
+        icon: "🦴",
+        title: "骨学マスター",
         url: "https://maohsince1966-source.github.io/osteology/",
         isNew: false,
-        categories: ["解剖学"],
-        hasDiagram: true,
-        kokushiCount: 25,
-        desc: "長管骨の断面・手足根骨の隣接ハイライトマップ・部位別解剖をリアルSVGと過去問25問で学習。",
-        tags: ["長管骨", "手根骨", "足根骨", "頸椎", "骨代謝"],
+        categories: ["解剖学", "運動学", "過去問あり", "図解あり"],
+        desc: "長管骨断面・手根骨/足根骨の隣接ハイライトマップ・部位別解剖リアル図解＆国試過去問25問。",
         accent: "#b45309"
       },
       {
         id: "joint_master",
-        title: "🦵 関節マスター",
+        icon: "🦵",
+        title: "関節マスター",
         url: "https://maohsince1966-source.github.io/joint_master/",
         isNew: false,
-        categories: ["解剖学", "運動学"],
-        hasDiagram: true,
-        kokushiCount: 52,
-        desc: "滑膜関節の構造・7つの形状＆運動軸・膝関節のバイオメカニクスを過去問52問付きで徹底解説。",
-        tags: ["滑膜関節", "運動軸", "膝関節", "半月板", "鞍関節"],
+        categories: ["解剖学", "運動学", "過去問あり", "図解あり"],
+        desc: "関節の形状分類・運動軸・主要関節の構造と靱帯・国試過去問を収録。",
         accent: "#4f46e5"
       },
       {
         id: "gait",
-        title: "🚶 歩行マスター",
+        icon: "🚶",
+        title: "歩行マスター",
         url: "https://maohsince1966-source.github.io/gait/",
         isNew: false,
-        categories: ["運動学"],
-        hasDiagram: true,
-        kokushiCount: 20,
-        desc: "歩行周期（ランチョ方式）・筋活動・重心移動・異常歩行の定番パターンをスッキリ整理。",
-        tags: ["歩行周期", "異常歩行", "筋活動", "重心移動"],
+        categories: ["運動学", "過去問あり", "図解あり"],
+        desc: "歩行周期（ランチョ・ロス・アミーゴ）・筋活動・重心移動・異常歩行を収録。",
         accent: "#0d9488"
       },
       {
         id: "cranial_nerve",
-        title: "🧠 脳神経マスター",
+        icon: "🧠",
+        title: "脳神経マスター",
         url: "https://maohsince1966-source.github.io/cranial_nerve/",
         isNew: false,
-        categories: ["解剖学", "神経"],
-        hasDiagram: false,
-        kokushiCount: 0,
-        desc: "12脳神経の頭部・脳底マップ、大脳機能局在（ブロードマン）、舌・外眼筋の支配を図解で定着。",
-        tags: ["12脳神経", "ブロードマン", "脳幹", "外眼筋"],
+        categories: ["解剖学", "生理学", "神経", "図解あり"],
+        desc: "ブロードマン領野マップ・頭部＆脳底12脳神経図解・舌＆外眼筋・図タップクイズ付き。",
         accent: "#7c3aed"
       },
       {
-        id: "digestive_enzymes",
-        title: "🍱 消化酵素マスター",
-        url: "https://maohsince1966-source.github.io/digestive_enzymes/",
-        isNew: false,
-        categories: ["生理学"],
-        hasDiagram: false,
-        kokushiCount: 0,
-        desc: "3大栄養素の消化リレー・胆汁と膵液の合流マップ・酵素活性化スイッチをコマ送り図解で理解。",
-        tags: ["3大栄養素", "胆汁・膵液", "酵素活性化", "門脈"],
-        accent: "#ea580c"
-      },
-      {
-        id: "muscle_nerve_fiber",
-        title: "⚡ 筋線維・神経線維マスター",
-        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
-        isNew: false,
-        categories: ["生理学", "神経"],
-        hasDiagram: false,
-        kokushiCount: 0,
-        desc: "遅筋/速筋（TypeⅠ・Ⅱ）と神経線維分類（A〜C群・Ⅰ〜Ⅳ群）・伝導速度をテンポよく暗記。",
-        tags: ["TypeⅠ・Ⅱ", "神経線維分類", "伝導速度", "跳躍伝導"],
-        accent: "#dc2626"
-      },
-      {
-        id: "autonomic_nerve",
-        title: "🌿 自律神経マスター",
-        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
-        isNew: false,
-        categories: ["生理学", "神経"],
-        hasDiagram: true,
-        kokushiCount: 27,
-        desc: "交感神経と副交感神経の臓器別作用・受容体（α/β/M）・神経伝達物質を対比してマスター。",
-        tags: ["交感神経", "副交感神経", "受容体", "二重支配"],
-        accent: "#16a34a"
-      },
-      {
-        id: "urination_defecation",
-        title: "🚽 排尿・排便マスター",
-        url: "https://maohsince1966-source.github.io/urination_defecation/",
-        isNew: false,
-        categories: ["生理学", "神経"],
-        hasDiagram: true,
-        kokushiCount: 32,
-        desc: "蓄尿・排尿の神経支配（骨盤・下腹・陰部神経）と排便反射のメカニズムをわかりやすく整理。",
-        tags: ["排尿反射", "骨盤神経", "下腹神経", "陰部神経"],
-        accent: "#0891b2"
-      },
-      {
-        id: "hormone",
-        title: "🧪 内分泌・ホルモンマスター",
-        url: "https://maohsince1966-source.github.io/hormone/",
-        isNew: false,
-        categories: ["生理学"],
-        hasDiagram: true,
-        kokushiCount: 30,
-        desc: "下垂体・甲状腺・副腎・膵臓などの内分泌器官とホルモン作用・フィードバック機構を網羅。",
-        tags: ["ホルモン", "下垂体", "甲状腺", "副腎"],
-        accent: "#9333ea"
-      },
-      {
-        id: "heart_master",
-        title: "❤️ 心臓マスター",
-        url: "https://maohsince1966-source.github.io/heart_master/",
-        isNew: false,
-        categories: ["解剖学", "生理学"],
-        hasDiagram: true,
-        kokushiCount: 34,
-        desc: "心臓の弁・血流ルート・刺激伝導系・心電図の基礎を視覚的に学べる循環器モジュール。",
-        tags: ["循環器", "刺激伝導系", "心電図", "弁膜"],
-        accent: "#e11d48"
-      },
-      {
-        id: "respiratory_master",
-        title: "🫁 呼吸器マスター",
-        url: "https://maohsince1966-source.github.io/respiratory_master/",
-        isNew: false,
-        categories: ["解剖学", "生理学"],
-        hasDiagram: true,
-        kokushiCount: 34,
-        desc: "肺気量分画・呼吸筋の作用・ガス交換・換気血流比など呼吸生理の頻出ポイントを攻略。",
-        tags: ["肺気量分画", "呼吸筋", "ガス交換", "換気血流比"],
-        accent: "#0ea5e9"
-      },
-      {
         id: "swallowing",
-        title: "🍽️ 摂食・嚥下マスター",
+        icon: "🍽️",
+        title: "摂食・嚥下マスター",
         url: "https://maohsince1966-source.github.io/swallowing/",
         isNew: false,
-        categories: ["解剖学", "生理学"],
-        hasDiagram: true,
-        kokushiCount: 12,
-        desc: "嚥下の5期モデル・嚥下反射と関与する脳神経・誤嚥防止のメカニズムを臨床視点で学習。",
-        tags: ["嚥下5期", "誤嚥防止", "嚥下反射", "脳神経"],
+        categories: ["生理学", "内部障害", "過去問あり", "図解あり"],
+        desc: "嚥下5期・関与する脳神経と筋・誤嚥防止メカニズムを図解と過去問で攻略。",
         accent: "#d97706"
       },
       {
-        id: "dermatome",
-        title: "🗺️ デルマトーム",
-        url: "https://maohsince1966-source.github.io/dermatome/",
+        id: "respiratory_master",
+        icon: "🫁",
+        title: "呼吸器マスター",
+        url: "https://maohsince1966-source.github.io/respiratory_master/",
         isNew: false,
-        categories: ["解剖学", "神経"],
-        hasDiagram: false,
-        kokushiCount: 0,
-        desc: "脊髄神経の皮膚分節（デルマトーム）と主要ランドマーク（乳頭T4・臍T10など）を図で確認。",
-        tags: ["皮膚分節", "脊髄神経", "T4", "T10"],
-        accent: "#059669"
+        categories: ["解剖学", "生理学", "内部障害", "過去問あり", "図解あり"],
+        desc: "肺気量分画・換気力学・ガス交換・血液ガスと酸塩基平衡を図解と過去問で学習。",
+        accent: "#0284c7"
       },
       {
-        id: "nerve_matching",
-        title: "🧩 神経伝導路パズル",
-        url: "https://maohsince1966-source.github.io/nerve-matching/",
+        id: "heart_master",
+        icon: "❤️",
+        title: "心臓マスター",
+        url: "https://maohsince1966-source.github.io/heart_master/",
         isNew: false,
-        categories: ["神経"],
-        hasDiagram: true,
-        kokushiCount: 19,
-        desc: "錐体路・脊髄視床路・後索路などの上行性・下行性伝導路と交叉部位をパズル感覚で整理。",
-        tags: ["錐体路", "脊髄視床路", "後索路", "交叉"],
-        accent: "#4338ca"
+        categories: ["解剖学", "生理学", "内部障害", "過去問あり", "図解あり"],
+        desc: "心臓の構造・刺激伝導系・心電図・心周期と血圧調節を図解と過去問で定着。",
+        accent: "#e11d48"
+      },
+      {
+        id: "digestive_enzymes",
+        icon: "🧪",
+        title: "消化酵素マスター",
+        url: "https://maohsince1966-source.github.io/digestive_enzymes/",
+        isNew: false,
+        categories: ["生理学", "内部障害", "図解あり"],
+        desc: "唾液・胃液・膵液・腸液の消化酵素と三大栄養素の分解ルートを図解で整理。",
+        accent: "#c2410c"
+      },
+      {
+        id: "muscle_nerve_fiber",
+        icon: "⚡",
+        title: "筋線維・神経線維マスター",
+        url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/",
+        isNew: false,
+        categories: ["生理学", "神経", "運動学", "図解あり"],
+        desc: "タイプⅠ/Ⅱ筋線維とAα〜C神経線維の伝導速度・役割を比較図解で攻略。",
+        accent: "#dc2626"
       },
       {
         id: "muscle_matching",
-        title: "💪 筋マッチング",
+        icon: "🏋️",
+        title: "筋マッチング",
         url: "https://maohsince1966-source.github.io/muscle-matching/",
         isNew: false,
         categories: ["解剖学", "運動学"],
-        hasDiagram: true,
-        kokushiCount: 63,
-        desc: "主要な骨格筋の起始・停止・作用・支配神経をテンポよくペア合わせして記憶に定着。",
-        tags: ["起始停止", "支配神経", "作用", "骨格筋"],
+        desc: "主要骨格筋の起始・停止・支配神経・作用をスピードマッチングで反復定着。",
         accent: "#2563eb"
+      },
+      {
+        id: "nerve_matching",
+        icon: "🔀",
+        title: "神経伝導路パズル",
+        url: "https://maohsince1966-source.github.io/nerve-matching/",
+        isNew: false,
+        categories: ["解剖学", "神経", "図解あり"],
+        desc: "錐体路・脊髄視床路・後索路の交叉部位と障害症状をパズル形式で整理。",
+        accent: "#4338ca"
+      },
+      {
+        id: "dermatome",
+        icon: "🗺️",
+        title: "デルマトーム",
+        url: "https://maohsince1966-source.github.io/dermatome/",
+        isNew: false,
+        categories: ["解剖学", "神経", "図解あり"],
+        desc: "頸髄〜仙髄の皮膚分節（キーポイント）を人体マップで直感的に暗記。",
+        accent: "#059669"
+      },
+      {
+        id: "autonomic_nerve",
+        icon: "☯️",
+        title: "自律神経マスター",
+        url: "https://maohsince1966-source.github.io/autonomic_nerve/",
+        isNew: false,
+        categories: ["生理学", "神経", "図解あり"],
+        desc: "交感神経・副交感神経の二重支配と受容体（α/β/M）を図解と仕分けで攻略。",
+        accent: "#16a34a"
+      },
+      {
+        id: "hormone",
+        icon: "💧",
+        title: "内分泌・ホルモンマスター",
+        url: "https://maohsince1966-source.github.io/hormone/",
+        isNew: false,
+        categories: ["生理学", "内部障害"],
+        desc: "全27種ホルモンのマッチング・分泌器官3つ集め・脂溶性/水溶性仕分けモード搭載。",
+        accent: "#9333ea"
+      },
+      {
+        id: "urination_defecation",
+        icon: "🚻",
+        title: "排尿・排便マスター",
+        url: "https://maohsince1966-source.github.io/urination_defecation/",
+        isNew: false,
+        categories: ["生理学", "神経", "内部障害", "図解あり"],
+        desc: "蓄尿・排尿反射（陰部・骨盤・下腹神経）と排便の神経支配を図解で整理。",
+        accent: "#0891b2"
       }
     ];
 
@@ -1188,16 +1159,11 @@
     function getFilteredApps() {
       const q = searchQuery.trim().toLowerCase();
       return APPS.filter(app => {
-        if (activeFilter === "国試過去問あり") {
-          if (!(app.kokushiCount > 0)) return false;
-        } else if (activeFilter === "図解あり") {
-          if (!app.hasDiagram) return false;
-        } else if (activeFilter !== "すべて") {
-          if (!app.categories.includes(activeFilter)) return false;
+        if (activeFilter !== "すべて" && !app.categories.includes(activeFilter)) {
+          return false;
         }
-
         if (q) {
-          const hay = `${app.title} ${app.desc} ${app.categories.join(" ")} ${app.tags.join(" ")}`.toLowerCase();
+          const hay = `${app.icon} ${app.title} ${app.desc} ${app.categories.join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1206,7 +1172,7 @@
 
     function renderStats(data) {
       const totalApps = APPS.length;
-      const diagramApps = APPS.filter(a => a.hasDiagram).length;
+      const diagramApps = APPS.filter(a => a.categories.includes("図解あり")).length;
 
       document.getElementById("statTotalApps").textContent = `全${totalApps}本`;
       document.getElementById("statDiagramApps").textContent = `${diagramApps}本`;
@@ -1215,13 +1181,14 @@
 
     function renderFilterChips() {
       const chips = [
-        { key: "すべて",         label: "すべて",         count: APPS.length },
-        { key: "解剖学",         label: "🦴 解剖学",      count: APPS.filter(a => a.categories.includes("解剖学")).length },
-        { key: "生理学",         label: "⚡ 生理学",      count: APPS.filter(a => a.categories.includes("生理学")).length },
-        { key: "運動学",         label: "🏃 運動学",      count: APPS.filter(a => a.categories.includes("運動学")).length },
-        { key: "神経",           label: "🧠 神経",        count: APPS.filter(a => a.categories.includes("神経")).length },
-        { key: "国試過去問あり", label: "🎓 国試過去問あり", count: APPS.filter(a => a.kokushiCount > 0).length, extraCls: "chip-kokushi" },
-        { key: "図解あり",       label: "🖼️ 図解あり",    count: APPS.filter(a => a.hasDiagram).length, extraCls: "chip-diagram" }
+        { key: "すべて",   label: "すべて",       count: APPS.length },
+        { key: "解剖学",   label: "🦴 解剖学",    count: APPS.filter(a => a.categories.includes("解剖学")).length },
+        { key: "生理学",   label: "⚡ 生理学",    count: APPS.filter(a => a.categories.includes("生理学")).length },
+        { key: "運動学",   label: "🏃 運動学",    count: APPS.filter(a => a.categories.includes("運動学")).length },
+        { key: "神経",     label: "🧠 神経",      count: APPS.filter(a => a.categories.includes("神経")).length },
+        { key: "内部障害", label: "🫀 内部障害",  count: APPS.filter(a => a.categories.includes("内部障害")).length },
+        { key: "過去問あり", label: "🎓 過去問あり", count: APPS.filter(a => a.categories.includes("過去問あり")).length, extraCls: "chip-kokushi" },
+        { key: "図解あり", label: "🖼️ 図解あり",  count: APPS.filter(a => a.categories.includes("図解あり")).length, extraCls: "chip-diagram" }
       ];
 
       const container = document.getElementById("filterChips");
@@ -1237,6 +1204,16 @@
         };
         container.appendChild(btn);
       });
+    }
+
+    function buildCategoryBadgesHtml(app) {
+      const newBadge = app.isNew ? `<span class="new-badge">NEW</span>` : "";
+      const badges = app.categories.map(c => {
+        if (c === "過去問あり") return `<span class="kokushi-badge">過去問あり</span>`;
+        if (c === "図解あり") return `<span class="diagram-badge">図解あり</span>`;
+        return `<span class="cat-badge">${escapeHtml(c)}</span>`;
+      }).join("");
+      return newBadge + badges;
     }
 
     function renderAppGrid(data) {
@@ -1267,45 +1244,34 @@
         const count = data.counts[app.id] || 0;
         const lastDate = data.lastStudied[app.id] || "";
 
-        const newBadge = app.isNew ? `<span class="new-badge">NEW</span>` : "";
-        const catBadges = app.categories.map(c => `<span class="cat-badge">${escapeHtml(c)}</span>`).join("");
-        const diagramBadge = app.hasDiagram ? `<span class="diagram-badge">図解あり</span>` : "";
-        const kokushiBadge = app.kokushiCount > 0 ? `<span class="kokushi-badge">過去問${app.kokushiCount}問</span>` : "";
-
         const studyBadge = count > 0
           ? `<span class="study-count-badge">学習 ${count}回</span>`
           : `<span class="study-count-badge unstudied">未学習</span>`;
 
         const lastText = lastDate ? `最終: ${escapeHtml(lastDate)}` : "3分でサクッと復習！";
-        const tagsHtml = app.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("");
 
-        const card = document.createElement("article");
+        const card = document.createElement("a");
         card.className = "app-card";
         card.id = `card-${app.id}`;
+        card.href = app.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
         card.style.setProperty("--accent", app.accent);
 
         card.innerHTML = `
           <div class="card-top">
-            <div class="badge-row">
-              ${newBadge}
-              ${catBadges}
-              ${diagramBadge}
-              ${kokushiBadge}
-            </div>
+            <div class="badge-row">${buildCategoryBadgesHtml(app)}</div>
             ${studyBadge}
           </div>
-          <h2 class="app-title">${escapeHtml(app.title)}</h2>
+          <h2 class="app-title">${escapeHtml(app.icon)} ${escapeHtml(app.title)}</h2>
           <p class="app-desc">${escapeHtml(app.desc)}</p>
-          <div class="tag-row">${tagsHtml}</div>
           <div class="card-footer">
             <span class="last-studied-text">${lastText}</span>
-            <a class="launch-link" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer">
-              学習をはじめる →
-            </a>
+            <span class="launch-pill">学習する →</span>
           </div>
         `;
 
-        card.querySelector(".launch-link").onclick = () => {
+        card.onclick = () => {
           recordStudy(app.id);
         };
 
@@ -1330,19 +1296,9 @@
       preview.classList.toggle("spinning", isSpinning);
       preview.style.borderTopColor = app.accent;
 
-      const newHtml = app.isNew ? `<span class="new-badge">NEW</span>` : "";
-      const catsHtml = app.categories.map(c => `<span class="cat-badge">${escapeHtml(c)}</span>`).join("");
-      const diagramHtml = app.hasDiagram ? `<span class="diagram-badge">図解あり</span>` : "";
-      const kokushiHtml = app.kokushiCount > 0 ? `<span class="kokushi-badge">過去問${app.kokushiCount}問</span>` : "";
-
       preview.innerHTML = `
-        <div class="badge-row">
-          ${newHtml}
-          ${catsHtml}
-          ${diagramHtml}
-          ${kokushiHtml}
-        </div>
-        <strong style="font-size:1.06rem; line-height:1.3; color:var(--text);">${escapeHtml(app.title)}</strong>
+        <div class="badge-row">${buildCategoryBadgesHtml(app)}</div>
+        <strong style="font-size:1.06rem; line-height:1.3; color:var(--text);">${escapeHtml(app.icon)} ${escapeHtml(app.title)}</strong>
         <p style="margin:0; font-size:0.8rem; color:var(--text-sub); line-height:1.5;">${escapeHtml(app.desc)}</p>
       `;
     }
